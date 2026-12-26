@@ -1,0 +1,27 @@
+/* Values from design.md, renamed by how they are used on a light page */
+:root {
+  --color-page: #ffffff;
+  --color-text: #222222;
+  --color-text-muted: #56544e;   /* design.md: text.inverse */
+  --color-on-brand: #ffffff;     /* design.md: text.tertiary */
+  --color-brand: #832729;        /* design.md: surface.raised */
+  --color-brand-strong: #300708; /* design.md: surface.strong */
+
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif; /* assumption: not in design.md */
+
+  --text-xs: 13.01px; --text-sm: 14px; --text-md: 14.4px; --text-lg: 16px;
+  --text-xl: 18px; --text-2xl: 20px; --text-3xl: 22px; --text-4xl: 24px;
+
+  --space-1: 2px; --space-2: 4px; --space-3: 5px; --space-4: 6px;
+  --space-5: 8px; --space-6: 10px; --space-7: 11px; --space-8: 12px;
+  --section-sm: 24px; --section-md: 48px; --section-lg: 80px; /* added */
+
+  --radius-xs: 2px; --radius-sm: 12px; --radius-md: 30px;
+  --radius-lg: 50px; --radius-xl: 70px; --radius-2xl: 108px;
+
+  --shadow-1: rgba(99, 99, 99, 0.63) 0 27px 22px -19px;
+  --shadow-2: rgba(0, 0, 0, 0.2) 0 0 18px 0;
+
+  --duration-instant: 150ms; --duration-fast: 300ms; --duration-normal: 400ms;
+}

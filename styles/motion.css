@@ -1,0 +1,69 @@
+/* Restrained motion system (design-motion-principles: Jakub primary, Emil for nav/forms/keys) */
+:root {
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Refine hover timing across interactive links & cards to use custom curve instead of default ease */
+.header-logo,
+.header-nav-link,
+.drawer-link,
+.drawer-utility-link,
+.icon-btn,
+.search-action-btn,
+.hero-cta,
+.hero-arrow,
+.hero-pause-btn,
+.collection-tile,
+.category-card,
+.trending-card,
+.world-card,
+.arrival-card,
+.curated-card,
+.experience-tile,
+.feature-panel-cta,
+.footer-link {
+  transition-timing-function: var(--ease-out-quart);
+}
+
+/* Focus-within override on collapsed header nav snaps immediately for keyboard users */
+.site-header.nav-hidden .header-nav-collapse:focus-within {
+  transition-duration: 0ms;
+}
+
+/* Slight contextual differentiation for image hover zoom (gentle on large banners, crisper on small cards) */
+.collection-tile:hover .collection-media,
+.collection-tile:focus-visible .collection-media,
+.world-card:hover .world-media,
+.world-card:focus-visible .world-media,
+.arrival-card:hover .arrival-media,
+.arrival-card:focus-visible .arrival-media {
+  transform: scale(1.03);
+}
+
+.category-card:hover .category-media,
+.category-card:focus-visible .category-media {
+  transform: scale(1.045);
+}
+
+/* Restrained section reveals — only applied when JS confirms IntersectionObserver + motion OK */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--duration-normal) var(--ease-out-quart),
+    transform var(--duration-normal) var(--ease-out-quart);
+}
+
+.motion-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion explicitly */
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,166 @@
+/* Hero carousel: natural aspect-ratio banners, peeking side slides, whole-image links, 44px diamond dots */
+.hero {
+  position: relative;
+  padding: var(--section-sm) 0 var(--section-md);
+  background: var(--color-page);
+  overflow-x: clip;
+}
+
+.hero-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.hero-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.hero-track {
+  --slide-gap: var(--section-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--slide-gap);
+  will-change: transform;
+  transition: transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-track.is-instant {
+  transition: none;
+}
+
+.hero-slide {
+  position: relative;
+  flex: 0 0 min(80vw, 1080px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
+  opacity: 0.72;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-slide-link {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.hero-slide-link:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: -3px;
+}
+
+.hero-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Missing asset box inside a hero slide keeps a sensible banner proportion */
+.hero-slide .asset-missing {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--text-md);
+}
+
+/* Centred diamond dots with 44px minimum touch targets */
+.hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-8);
+  padding: 0 var(--section-sm);
+}
+
+.hero-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.hero-dot {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--color-brand);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  transform: rotate(45deg);
+  transition:
+    background-color var(--duration-instant) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--duration-fast) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-dot:hover::before {
+  background: color-mix(in srgb, var(--color-brand) 30%, transparent);
+}
+
+.hero-dot[aria-selected="true"]::before {
+  background: var(--color-brand);
+  transform: rotate(45deg) scale(1.25);
+}
+
+.hero-dot:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -4px;
+  border-radius: var(--radius-xs);
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .hero {
+    padding: var(--space-8) 0 var(--section-sm);
+  }
+
+  .hero-track {
+    --slide-gap: var(--space-8);
+  }
+
+  .hero-slide {
+    flex: 0 0 88vw;
+    border-radius: var(--radius-sm);
+  }
+
+  .hero-slide-link,
+  .hero-slide .asset-missing {
+    border-radius: var(--radius-sm);
+  }
+
+  .hero-controls {
+    padding: 0 var(--space-4);
+  }
+}

@@ -1,0 +1,549 @@
+/* Gehna desktop mega menu overlay & mobile drawer nested accordions */
+
+/* Desktop nav triggers (disclosure buttons) */
+button.header-nav-link {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+button.header-nav-link[aria-expanded="true"] {
+  color: var(--color-brand);
+}
+
+button.header-nav-link[aria-expanded="true"]::after {
+  height: 3px;
+  transform: scaleX(1);
+}
+
+/* Mega menu overlay panel */
+.mega-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 95;
+  background: var(--color-page);
+  border-top: 1px solid color-mix(in srgb, var(--color-brand) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-brand) 14%, transparent);
+  box-shadow: var(--shadow-2);
+  max-height: calc(100vh - 128px);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-panel[hidden] {
+  display: none;
+}
+
+.mega-panel.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  transition-duration: var(--duration-instant);
+}
+
+/* No animation when switching between open panels or for keyboard-initiated open */
+.mega-panel.is-instant,
+.mega-panel.is-instant.is-open {
+  transition: none;
+}
+
+.mega-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 20% 56% 24%;
+  align-items: stretch;
+}
+
+.mega-inner.mega-no-right {
+  grid-template-columns: 20% 80%;
+}
+
+/* Left vertical tab rail */
+.mega-rail {
+  padding: var(--section-sm) var(--space-8);
+  border-right: 1px solid color-mix(in srgb, var(--color-brand) 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mega-tab {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-5) var(--space-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  font: 400 var(--text-md)/1.25 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-tab:hover {
+  background: color-mix(in srgb, var(--color-brand) 5%, transparent);
+  color: var(--color-brand);
+}
+
+.mega-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--color-brand) 8%, var(--color-page));
+  border-color: color-mix(in srgb, var(--color-brand) 24%, transparent);
+  color: var(--color-brand-strong);
+  font-weight: 600;
+}
+
+/* Middle column */
+.mega-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--section-sm) var(--section-sm);
+  gap: var(--section-sm);
+}
+
+.mega-links-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.mega-link-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 60px;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-brand-strong);
+  text-decoration: none;
+  transition:
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-link-item:hover,
+.mega-link-item:focus-visible {
+  background: color-mix(in srgb, var(--color-brand) 5%, transparent);
+  color: var(--color-brand);
+}
+
+.mega-thumb-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-brand) 14%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 5%, var(--color-page));
+  display: grid;
+  place-items: center;
+  color: var(--color-brand);
+}
+
+.mega-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mega-thumb-wrap .asset-missing {
+  min-height: 0;
+  height: 100%;
+  padding: var(--space-1);
+  border-radius: 50%;
+  font-size: 9px;
+}
+
+.mega-thumb-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.mega-link-label {
+  font: 600 var(--text-md)/1.25 var(--font-display);
+  min-width: 0;
+}
+
+/* Wedding 6-per-row image card grid & Gifting 3 image card grid */
+.mega-cards-grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.mega-cards-wedding {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.mega-cards-gifting {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mega-image-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-decoration: none;
+  color: var(--color-brand-strong);
+  border-radius: var(--radius-sm);
+}
+
+.mega-image-card-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
+  border: 1px solid color-mix(in srgb, var(--color-brand) 12%, transparent);
+}
+
+.mega-cards-gifting .mega-image-card-media-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+.mega-image-card-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.mega-image-card-media-wrap .asset-missing {
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  font-size: 11px;
+}
+
+.mega-image-card-label {
+  font: 600 var(--text-sm)/1.25 var(--font-display);
+  text-align: center;
+  color: var(--color-brand-strong);
+}
+
+.mega-image-card:hover .mega-image-card-label,
+.mega-image-card:focus-visible .mega-image-card-label {
+  color: var(--color-brand);
+}
+
+/* Optional promo strip with 3 overlapping thumbnails */
+.mega-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--section-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 14%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 4%, var(--color-page));
+}
+
+.mega-strip-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.mega-strip-thumbs {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mega-strip-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-page);
+  background: color-mix(in srgb, var(--color-brand) 8%, var(--color-page));
+  box-shadow: var(--shadow-2);
+}
+
+.mega-strip-thumb + .mega-strip-thumb {
+  margin-left: -12px;
+}
+
+.mega-strip-thumb.asset-missing {
+  min-height: 0;
+  padding: 0;
+  font-size: 8px;
+}
+
+.mega-strip-heading {
+  margin: 0 0 var(--space-1);
+  color: var(--color-brand-strong);
+  font: 600 var(--text-lg)/1.2 var(--font-display);
+}
+
+.mega-strip-copy {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: 400 var(--text-xs)/1.35 var(--font-body);
+}
+
+.mega-strip-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-brand);
+  background: var(--color-page);
+  color: var(--color-brand);
+  font: 600 var(--text-xs)/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-strip-cta:hover,
+.mega-strip-cta:focus-visible {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+/* Right promo column */
+.mega-promo {
+  padding: var(--section-sm);
+  border-left: 1px solid color-mix(in srgb, var(--color-brand) 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.mega-promo-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
+}
+
+.mega-promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mega-promo-media-wrap .asset-missing {
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+}
+
+.mega-promo-caption {
+  margin: 0;
+  color: var(--color-brand-strong);
+  font: 600 var(--text-xl)/1.25 var(--font-display);
+}
+
+.mega-promo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-brand);
+  font: 600 var(--text-sm)/1.2 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mega-promo-link .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* HTML/CSS Gehna Gift Card (cream tint, maroon ribbon) */
+.gehna-gift-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 24%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-8);
+  box-shadow: var(--shadow-2);
+}
+
+.gehna-gift-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28%;
+  width: 18px;
+  background: var(--color-brand);
+}
+
+.gehna-gift-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  height: 14px;
+  background: var(--color-brand);
+}
+
+.gehna-gift-card-bow {
+  position: absolute;
+  top: calc(38% - 8px);
+  left: calc(28% - 6px);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-brand-strong);
+  border: 3px solid color-mix(in srgb, var(--color-page) 80%, transparent);
+  z-index: 2;
+}
+
+.gehna-gift-card-text {
+  position: relative;
+  z-index: 3;
+  align-self: flex-end;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--color-page) 92%, transparent);
+  color: var(--color-brand-strong);
+  font: 600 var(--text-md)/1.1 var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+/* Mobile drawer nested accordions (< 1024px) */
+.drawer-accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-6) var(--space-8);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-brand) 8%, transparent);
+  background: transparent;
+  color: var(--color-text);
+  font: 400 var(--text-md)/1.3 var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  cursor: pointer;
+  text-align: left;
+}
+
+.drawer-accordion-trigger-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.drawer-accordion-trigger[aria-expanded="true"] {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.drawer-accordion-chevron {
+  width: 16px;
+  height: 16px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-accordion-trigger[aria-expanded="true"] .drawer-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.drawer-subpanel {
+  background: color-mix(in srgb, var(--color-brand) 3%, var(--color-page));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-brand) 8%, transparent);
+}
+
+.drawer-subpanel[hidden] {
+  display: none;
+}
+
+.drawer-sub-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-5) var(--space-8) var(--space-5) calc(var(--section-sm) + var(--space-8));
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-strong);
+  font: 600 var(--text-sm)/1.3 var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.drawer-sub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-4);
+}
+
+.drawer-sub-list[hidden] {
+  display: none;
+}
+
+.drawer-sub-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-4) var(--space-8) var(--space-4) calc(var(--section-md));
+  color: var(--color-text);
+  font: 400 var(--text-sm)/1.3 var(--font-body);
+  text-decoration: none;
+}
+
+.drawer-sub-link:hover,
+.drawer-sub-link:focus-visible {
+  color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand) 5%, transparent);
+}
+
+/* Switch header & mega menu cleanly at 1024px */
+@media (max-width: 1023px) {
+  .mega-panel {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .mega-cards-wedding {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-panel,
+  .mega-panel.is-open,
+  .drawer-accordion-chevron {
+    transition: none;
+    transform: none;
+  }
+}

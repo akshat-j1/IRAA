@@ -1,0 +1,120 @@
+/* IRAA Collections: one tall tile on the left, two stacked wide tiles on the right */
+.collections {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--section-md) var(--section-sm) var(--section-lg);
+}
+
+.collections-header {
+  text-align: center;
+  margin-bottom: var(--section-md);
+}
+
+.collections-title {
+  margin: 0 0 var(--space-5);
+  color: var(--color-brand-strong);
+  font: 600 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.collections-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: 400 var(--text-lg)/1.5 var(--font-body);
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(260px, 1fr));
+  gap: var(--section-sm);
+}
+
+.collection-tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
+  text-decoration: none;
+  transition: transform var(--duration-instant) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection-tile-tall {
+  grid-row: 1 / span 2;
+  min-height: 544px;
+}
+
+.collection-tile-wide {
+  min-height: 260px;
+}
+
+.collection-media {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 42%;
+  transition: transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection-tile-tall .collection-media {
+  object-position: 50% 35%;
+}
+
+.collection-tile .asset-missing {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border-radius: var(--radius-md);
+}
+
+/* Interactive states */
+.collection-tile:hover .collection-media,
+.collection-tile:focus-visible .collection-media {
+  transform: scale(1.03);
+}
+
+.collection-tile:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.collection-tile:active {
+  transform: scale(0.99);
+}
+
+/* Mobile stack */
+@media (max-width: 767px) {
+  .collections {
+    padding: var(--section-md) var(--space-8) var(--section-lg);
+  }
+
+  .collections-header {
+    margin-bottom: var(--section-sm);
+  }
+
+  .collections-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: var(--space-8);
+  }
+
+  .collection-tile,
+  .collection-tile .asset-missing {
+    border-radius: var(--radius-sm);
+  }
+
+  .collection-tile-tall {
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .collection-tile-wide {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}

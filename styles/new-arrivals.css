@@ -1,0 +1,189 @@
+/* Full-width New Arrivals band with translucent pill and overlapping white-framed cards */
+.new-arrivals {
+  position: relative;
+  width: 100%;
+  padding-bottom: var(--section-lg);
+}
+
+.new-arrivals-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text-muted) 42%, var(--color-page));
+  padding: var(--section-md) var(--section-sm) 152px;
+}
+
+.new-arrivals-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.new-arrivals-band .asset-missing {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border-radius: 0;
+  align-content: start;
+  justify-items: end;
+  padding: var(--section-sm);
+}
+
+.new-arrivals-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-brand-strong) 72%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-strong) 56%, transparent) 52%,
+    transparent 88%
+  );
+}
+
+.new-arrivals-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.new-arrivals-header {
+  max-width: 520px;
+  color: var(--color-on-brand);
+}
+
+.new-arrivals-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-6);
+}
+
+.new-arrivals-title {
+  margin: 0;
+  font: 600 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 var(--font-display);
+  letter-spacing: 0.01em;
+  color: var(--color-on-brand);
+}
+
+.new-arrivals-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-on-brand) 38%, transparent);
+  background: color-mix(in srgb, var(--color-page) 24%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-on-brand);
+  font: 600 var(--text-xs)/1.2 var(--font-body);
+  white-space: nowrap;
+}
+
+.new-arrivals-pill .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.new-arrivals-intro {
+  margin: 0;
+  font: 400 var(--text-md)/1.5 var(--font-body);
+  color: color-mix(in srgb, var(--color-on-brand) 94%, transparent);
+}
+
+/* White-framed cards overlapping the bottom edge of the band */
+.new-arrivals-cards-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  margin: -116px auto 0;
+  padding: 0 var(--section-sm);
+}
+
+.new-arrivals-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--section-sm);
+}
+
+.arrival-card {
+  display: block;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-page);
+  box-shadow: var(--shadow-2);
+  text-decoration: none;
+  color: var(--color-on-brand);
+  transition:
+    transform var(--duration-instant) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.arrival-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: calc(var(--radius-sm) - var(--space-2));
+  background: color-mix(in srgb, var(--color-brand) 8%, var(--color-page));
+}
+
+.arrival-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrival-media-wrap .asset-missing {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border-radius: calc(var(--radius-sm) - var(--space-2));
+}
+
+/* Interactive states */
+.arrival-card:hover .arrival-media,
+.arrival-card:focus-visible .arrival-media {
+  transform: scale(1.04);
+}
+
+.arrival-card:hover {
+  box-shadow: var(--shadow-1);
+}
+
+.arrival-card:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+
+.arrival-card:active {
+  transform: scale(0.99);
+}
+
+/* Mobile stack */
+@media (max-width: 767px) {
+  .new-arrivals-band {
+    padding: var(--section-md) var(--space-8) 96px;
+  }
+
+  .new-arrivals-cards-wrap {
+    margin-top: -64px;
+    padding: 0 var(--space-8);
+  }
+
+  .new-arrivals-cards {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}

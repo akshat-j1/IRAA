@@ -1,0 +1,231 @@
+/* Gehna Experience (6 icon tiles) & site footer */
+.experience {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--section-sm) var(--section-lg);
+}
+
+.experience-header {
+  text-align: center;
+  margin-bottom: var(--section-md);
+}
+
+.experience-title {
+  margin: 0;
+  color: var(--color-brand-strong);
+  font: 600 clamp(1.75rem, 3.2vw, 2.5rem)/1.12 var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--section-sm);
+}
+
+.experience-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 148px;
+  padding: var(--section-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 14%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 3%, var(--color-page));
+  color: var(--color-brand-strong);
+  text-decoration: none;
+  text-align: center;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    transform var(--duration-instant) ease;
+}
+
+.experience-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 18%, transparent);
+  background: var(--color-page);
+  color: var(--color-brand);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.experience-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.experience-label {
+  font: 600 var(--text-xl)/1.25 var(--font-display);
+  letter-spacing: 0.01em;
+  color: var(--color-brand-strong);
+}
+
+.experience-tile:hover,
+.experience-tile:focus-visible {
+  background: var(--color-page);
+  border-color: color-mix(in srgb, var(--color-brand) 34%, transparent);
+  box-shadow: var(--shadow-2);
+}
+
+.experience-tile:hover .experience-icon,
+.experience-tile:focus-visible .experience-icon {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.experience-tile:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.experience-tile:active {
+  transform: scale(0.985);
+}
+
+/* Site footer */
+.site-footer {
+  background: var(--color-brand-strong);
+  color: var(--color-on-brand);
+}
+
+.footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: var(--section-lg) var(--section-sm) var(--section-sm);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: var(--section-md) var(--section-sm);
+}
+
+.footer-brand {
+  max-width: 28ch;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  color: var(--color-on-brand);
+  font: 600 var(--text-4xl)/1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.footer-logo:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 4px;
+}
+
+.footer-tagline {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-on-brand) 82%, transparent);
+  font: 400 var(--text-sm)/1.55 var(--font-body);
+}
+
+.footer-heading {
+  margin: 0 0 var(--space-8);
+  color: var(--color-on-brand);
+  font: 600 var(--text-md)/1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.footer-link {
+  display: inline-block;
+  color: color-mix(in srgb, var(--color-on-brand) 86%, transparent);
+  font: 400 var(--text-sm)/1.4 var(--font-body);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+  transition: color var(--duration-instant) ease;
+}
+
+.footer-link:hover {
+  color: var(--color-on-brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.footer-bottom {
+  margin-top: var(--section-md);
+  padding-top: var(--section-sm);
+  border-top: 1px solid color-mix(in srgb, var(--color-on-brand) 16%, transparent);
+  text-align: center;
+}
+
+.footer-note {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-on-brand) 78%, transparent);
+  font: 400 var(--text-xs)/1.4 var(--font-body);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .experience {
+    padding: 0 var(--space-8) var(--section-lg);
+  }
+
+  .experience-header {
+    margin-bottom: var(--section-sm);
+  }
+
+  .experience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .experience-tile {
+    min-height: 132px;
+    padding: var(--space-8);
+  }
+
+  .experience-label {
+    font-size: var(--text-lg);
+  }
+
+  .footer-inner {
+    padding: var(--section-md) var(--space-8) var(--section-sm);
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--section-sm);
+  }
+}
