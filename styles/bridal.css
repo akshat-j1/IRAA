@@ -182,9 +182,45 @@
   transform: scale(0.97);
 }
 
+/* Subnav route links on bridal.html */
+.bridal-subnav {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 8px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bridal-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.bridal-subnav-link {
+  color: var(--bridal-text-soft);
+  font: 600 13px/1.2 var(--bridal-font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 4px;
+  transition: color 240ms ease;
+}
+
+.bridal-subnav-link:hover {
+  color: var(--bridal-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Main section */
 .bridal-main {
   position: relative;
+}
+
+.bridal-main > section {
+  scroll-margin-top: 108px;
 }
 
 .traditions-section {
@@ -1443,6 +1479,930 @@ body.animations-paused .mood-journal-book {
   .mood-item,
   .mood-drawer {
     transition: opacity 150ms ease !important;
+  }
+}
+
+/* =========================================================================
+   Phase 4: Bride's Checklist — 5 categories, bcDrift, bcInvite (2× then stop)
+   ========================================================================= */
+.checklist-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 24px 88px;
+  overflow-x: clip;
+}
+
+.bc-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 44px;
+}
+
+.bc-title {
+  margin: 0 0 12px;
+  color: var(--bridal-text);
+  font: 600 clamp(1.9rem, 3.4vw, 2.75rem)/1.12 var(--bridal-font-display);
+}
+
+.bc-subtitle {
+  margin: 0 0 24px;
+  color: var(--bridal-text-soft);
+  font: 400 16px/1.55 var(--bridal-font-body);
+}
+
+.bc-progress-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 10px 20px;
+  border-radius: var(--bridal-radius-lg);
+  background: var(--bridal-surface);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 20%, transparent);
+}
+
+.bc-counter {
+  color: var(--bridal-accent);
+  font: 700 18px/1 var(--bridal-font-display);
+  transition: opacity 150ms ease, transform 150ms var(--bridal-ease-lift);
+}
+
+.bc-counter.is-ticking {
+  opacity: 0.45;
+  transform: translateY(-2px);
+}
+
+.bc-progress-label {
+  color: var(--bridal-text-soft);
+  font: 600 13px/1 var(--bridal-font-body);
+}
+
+.bc-meter {
+  position: relative;
+  width: 120px;
+  height: 6px;
+  border-radius: var(--bridal-radius-lg);
+  background: color-mix(in srgb, var(--bridal-accent) 14%, var(--bridal-surface));
+  overflow: hidden;
+}
+
+.bc-meter-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--bridal-radius-lg);
+  background: var(--bridal-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 350ms var(--bridal-ease-lift);
+}
+
+.bc-grid {
+  max-width: 1120px;
+  margin: 0 auto 32px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bc-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  min-width: 0;
+  will-change: transform;
+}
+
+/* Staggered ambient bcDrift (measured: 9000–11000ms, delays 0/700/1300/400/1000ms) */
+.bc-drift-1 { animation: bcDrift 9000ms ease-in-out 0ms infinite; }
+.bc-drift-2 { animation: bcDrift 10500ms ease-in-out 700ms infinite; }
+.bc-drift-3 { animation: bcDrift 9600ms ease-in-out 1300ms infinite; }
+.bc-drift-4 { animation: bcDrift 11000ms ease-in-out 400ms infinite; }
+.bc-drift-5 { animation: bcDrift 10000ms ease-in-out 1000ms infinite; }
+
+@keyframes bcDrift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+
+.is-paused-offscreen .bc-item,
+body.animations-paused .bc-item,
+.bc-item.is-checked {
+  animation-play-state: paused;
+}
+
+.bc-cut {
+  position: relative;
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--bridal-radius-md);
+  background: var(--bridal-surface);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 16%, transparent);
+  box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--bridal-text) 28%, transparent);
+  transition: transform 550ms var(--bridal-ease-lift), border-color 400ms ease;
+}
+
+.bc-item:hover .bc-cut {
+  transform: translateY(-6px);
+  border-color: var(--bridal-accent);
+}
+
+.bc-checkbox:focus-visible + .bc-cut {
+  outline: 2px solid var(--bridal-accent);
+  outline-offset: 4px;
+}
+
+.bc-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--bridal-radius-sm);
+  overflow: hidden;
+}
+
+.bc-tick {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bridal-surface);
+  border: 2px solid color-mix(in srgb, var(--bridal-accent) 42%, transparent);
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 350ms var(--bridal-ease-lift),
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease;
+}
+
+.bc-tick .bridal-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* bcInvite runs TWICE (2 × 2600ms) when in view, then stops */
+.checklist-section.is-invited .bc-item:not(.is-checked) .bc-tick {
+  animation: bcInvite 2600ms ease-in-out 2;
+}
+
+@keyframes bcInvite {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.is-paused-offscreen .bc-tick,
+body.animations-paused .bc-tick {
+  animation-play-state: paused !important;
+}
+
+.bc-item.is-checked .bc-cut {
+  border-color: var(--bridal-accent);
+}
+
+.bc-item.is-checked .bc-tick {
+  background: var(--bridal-accent);
+  border-color: var(--bridal-accent);
+  color: var(--bridal-on-accent);
+  transform: scale(1.06);
+}
+
+.bc-tag {
+  padding: 6px 14px;
+  border-radius: var(--bridal-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 18%, transparent);
+  background: var(--bridal-surface);
+  color: var(--bridal-text);
+  font: 600 14px/1.2 var(--bridal-font-display);
+  text-align: center;
+  transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+.bc-item.is-checked .bc-tag {
+  background: var(--bridal-accent);
+  border-color: var(--bridal-accent);
+  color: var(--bridal-on-accent);
+}
+
+.bc-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* Results summary panel — transform + opacity only (420ms, never max-height) */
+.bc-results {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  border-radius: var(--bridal-radius-md);
+  background: var(--bridal-surface);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 18%, transparent);
+  box-shadow: 0 18px 34px -22px color-mix(in srgb, var(--bridal-text) 24%, transparent);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms ease, transform 420ms var(--bridal-ease-lift);
+}
+
+.bc-results[hidden] {
+  display: none;
+}
+
+.bc-results.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bc-results-title {
+  margin: 0 0 12px;
+  color: var(--bridal-accent);
+  font: 600 22px/1.2 var(--bridal-font-display);
+}
+
+.bc-results-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--bridal-text-soft);
+  font: 400 15px/1.5 var(--bridal-font-body);
+}
+
+@media (max-width: 960px) {
+  .bc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .checklist-section {
+    padding: 40px 16px 64px;
+  }
+
+  .bc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .bc-item:last-child {
+    grid-column: 1 / -1;
+    max-width: 180px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .bc-tick {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-item,
+  .bc-tick {
+    animation: none !important;
+  }
+
+  .bc-cut,
+  .bc-results,
+  .bc-counter,
+  .bc-meter-fill {
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================================================
+   Phase 5: Bridal Bliss — looping visual + Pause button + category rail
+   ========================================================================= */
+.bliss-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 24px 88px;
+  overflow-x: clip;
+}
+
+.bb-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 44px;
+}
+
+.bb-title {
+  margin: 0 0 12px;
+  color: var(--bridal-text);
+  font: 600 clamp(1.9rem, 3.4vw, 2.75rem)/1.12 var(--bridal-font-display);
+}
+
+.bb-subtitle {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 16px/1.55 var(--bridal-font-body);
+}
+
+.bb-stage {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.bb-phone-frame {
+  position: relative;
+  width: 281px;
+  height: 516px;
+  border-radius: var(--bridal-radius-lg);
+  overflow: hidden;
+  border: 6px solid var(--bridal-surface);
+  box-shadow: 0 24px 48px -22px color-mix(in srgb, var(--bridal-text) 32%, transparent);
+  background: var(--bridal-surface-alt);
+  justify-self: center;
+}
+
+.bb-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bb-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 450ms ease, transform 4000ms ease-out;
+}
+
+.bb-slide.is-active {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.bb-phone-frame.is-loop-paused .bb-slide.is-active,
+.bb-phone-frame.is-paused-offscreen .bb-slide.is-active,
+body.animations-paused .bb-slide.is-active {
+  transition: opacity 240ms ease;
+  transform: scale(1.02);
+}
+
+.bb-pause-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--bridal-surface) 60%, transparent);
+  background: color-mix(in srgb, var(--bridal-text) 62%, transparent);
+  color: var(--bridal-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 240ms ease, transform 240ms ease;
+}
+
+.bb-pause-btn .bridal-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.bb-pause-btn .icon-play { display: none; }
+.bb-pause-btn[aria-pressed="true"] .icon-pause { display: none; }
+.bb-pause-btn[aria-pressed="true"] .icon-play { display: block; }
+
+.bb-pause-btn:hover {
+  background: var(--bridal-accent);
+}
+
+.bb-rail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.bb-caption-box {
+  padding: 20px 24px;
+  border-radius: var(--bridal-radius-md);
+  background: var(--bridal-surface);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 16%, transparent);
+}
+
+.bb-cap-title {
+  margin: 0 0 6px;
+  color: var(--bridal-accent);
+  font: 600 24px/1.2 var(--bridal-font-display);
+}
+
+.bb-cap-copy {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 16px/1.5 var(--bridal-font-body);
+}
+
+.bb-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bb-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 320ms var(--bridal-ease-lift);
+}
+
+.bb-tile.is-active {
+  transform: scale(1.09);
+}
+
+.bb-tile-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--bridal-radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--bridal-surface-alt);
+  transition: border-color 300ms ease;
+}
+
+.bb-tile.is-active .bb-tile-frame {
+  border-color: var(--bridal-accent);
+}
+
+.bb-tile-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.bb-tile-label {
+  color: var(--bridal-text-soft);
+  font: 600 13px/1.2 var(--bridal-font-body);
+  transition: color 240ms ease;
+}
+
+.bb-tile.is-active .bb-tile-label {
+  color: var(--bridal-accent);
+}
+
+/* =========================================================================
+   Phase 6a: Community block (settling petals + 3D wax seal flip)
+   ========================================================================= */
+.community-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+  overflow-x: clip;
+}
+
+.rc-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rc-f1 { top: 8%; left: 10%; opacity: 0; }
+.rc-f2 { top: 18%; right: 12%; opacity: 0; }
+.rc-f3 { top: 50%; left: 5%; opacity: 0; }
+.rc-f4 { top: 66%; right: 8%; opacity: 0; }
+.rc-f5 { bottom: 10%; left: 22%; opacity: 0; }
+
+.community-section.is-settled .rc-f1 { animation: rcSettle 1500ms cubic-bezier(0.22, 1, 0.32, 1) 0ms forwards; }
+.community-section.is-settled .rc-f2 { animation: rcSettle 1500ms cubic-bezier(0.22, 1, 0.32, 1) 120ms forwards; }
+.community-section.is-settled .rc-f3 { animation: rcSettle 1500ms cubic-bezier(0.22, 1, 0.32, 1) 240ms forwards; }
+.community-section.is-settled .rc-f4 { animation: rcSettle 1500ms cubic-bezier(0.22, 1, 0.32, 1) 360ms forwards; }
+.community-section.is-settled .rc-f5 { animation: rcSettle 1500ms cubic-bezier(0.22, 1, 0.32, 1) 480ms forwards; }
+
+@keyframes rcSettle {
+  0% { transform: translateY(-90px) rotate(-25deg); opacity: 0; }
+  60% { opacity: 0.9; }
+  100% { transform: translateY(0) rotate(6deg); opacity: 0.82; }
+}
+
+.rc-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 36px;
+}
+
+.rc-title {
+  margin: 0 0 12px;
+  color: var(--bridal-text);
+  font: 600 clamp(1.9rem, 3.4vw, 2.75rem)/1.12 var(--bridal-font-display);
+}
+
+.rc-subtitle {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 16px/1.55 var(--bridal-font-body);
+}
+
+.rc-flip {
+  position: relative;
+  z-index: 2;
+  perspective: 2400px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.rc-flip-inner {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  transform-style: preserve-3d;
+  transition: transform 1150ms var(--bridal-ease-flip);
+}
+
+.rc-flip.is-flipped .rc-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.rc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.rc-face-back {
+  transform: rotateY(180deg);
+}
+
+.rc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rc-cert-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.rc-flip.is-flipped .rc-seal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.rc-cert-copy {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 15px/1.5 var(--bridal-font-body);
+}
+
+/* =========================================================================
+   Phase 6b: Contact / Store Locator tabbed card (gtFlipPageUp 680ms)
+   ========================================================================= */
+.contact-section {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+  overflow-x: clip;
+}
+
+.gt-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+
+.gt-title {
+  margin: 0 0 12px;
+  color: var(--bridal-text);
+  font: 600 clamp(1.9rem, 3.4vw, 2.75rem)/1.12 var(--bridal-font-display);
+}
+
+.gt-subtitle {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 16px/1.55 var(--bridal-font-body);
+}
+
+.gt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gt-tab {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--bridal-radius-lg);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 26%, transparent);
+  background: var(--bridal-surface);
+  color: var(--bridal-text-soft);
+  font: 600 14px/1 var(--bridal-font-body);
+  cursor: pointer;
+  transform: translateY(4px);
+  transition: background-color 240ms ease, color 240ms ease, transform 240ms ease;
+}
+
+.gt-tab:hover {
+  border-color: var(--bridal-accent);
+  color: var(--bridal-accent);
+}
+
+.gt-tab.is-active {
+  background: var(--bridal-accent);
+  border-color: var(--bridal-accent);
+  color: var(--bridal-on-accent);
+  transform: translateY(0);
+}
+
+.gt-card {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  perspective: 1500px;
+  border-radius: var(--bridal-radius-lg);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 16%, transparent);
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--bridal-text) 28%, transparent);
+}
+
+.gt-backing {
+  background: var(--bridal-surface);
+}
+
+.gt-backing.is-reacting {
+  animation: gtBackingReact 680ms var(--bridal-ease-lift);
+}
+
+@keyframes gtBackingReact {
+  0%, 100% { transform: rotate(0.25deg) translateY(0px); }
+  48% { transform: rotate(0.25deg) translateY(2px); }
+}
+
+.gt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  min-height: 360px;
+}
+
+.gt-grid.is-settling {
+  animation: gtIncomingSettle 520ms var(--bridal-ease-lift);
+}
+
+@keyframes gtIncomingSettle {
+  0% { transform: translateY(5px); opacity: 0.76; }
+  45% { transform: translateY(2px); opacity: 0.92; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.gt-media-wrap {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bridal-accent) 6%, var(--bridal-surface));
+}
+
+.gt-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 220ms ease, transform 360ms ease;
+}
+
+.gt-body {
+  padding: clamp(24px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.gt-body-title {
+  margin: 0;
+  color: var(--bridal-text);
+  font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--bridal-font-display);
+}
+
+.gt-body-copy {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 16px/1.55 var(--bridal-font-body);
+}
+
+.gt-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--bridal-radius-lg);
+  background: var(--bridal-accent);
+  color: var(--bridal-on-accent);
+  font: 600 14px/1 var(--bridal-font-body);
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 300ms var(--bridal-ease-lift);
+}
+
+.gt-cta:hover {
+  transform: translateY(-2px);
+}
+
+.gt-store-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gt-store-item {
+  padding: 10px 14px;
+  border-radius: var(--bridal-radius-sm);
+  border: 1px solid color-mix(in srgb, var(--bridal-accent) 14%, transparent);
+  background: var(--bridal-surface-alt);
+}
+
+.gt-store-name {
+  margin: 0 0 2px;
+  color: var(--bridal-text);
+  font: 600 15px/1.2 var(--bridal-font-display);
+}
+
+.gt-store-addr {
+  margin: 0;
+  color: var(--bridal-text-soft);
+  font: 400 13px/1.35 var(--bridal-font-body);
+}
+
+/* Measured 680ms flip sheet overlay */
+.gt-flip-sheet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: center top;
+  background: var(--bridal-surface);
+  opacity: 0;
+}
+
+.gt-flip-sheet.is-flipping {
+  animation: gtFlipPageUp 680ms var(--bridal-ease-lift);
+}
+
+@keyframes gtFlipPageUp {
+  0% { transform: rotateX(0deg) translateZ(0px); opacity: 1; }
+  38% { transform: rotateX(34deg) translateZ(2px); opacity: 1; }
+  72% { transform: rotateX(76deg) translateZ(4px); opacity: 0.96; }
+  100% { transform: rotateX(96deg) translateZ(2px); opacity: 0; }
+}
+
+.gt-flip-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--bridal-text);
+  opacity: 0;
+}
+
+.gt-flip-sheet.is-flipping .gt-flip-shade {
+  animation: gtFlipShade 680ms ease;
+}
+
+@keyframes gtFlipShade {
+  0% { opacity: 0; }
+  48% { opacity: 0.34; }
+  82% { opacity: 0.62; }
+  100% { opacity: 0.2; }
+}
+
+/* Footer link row */
+.bridal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+
+.bridal-footer-link {
+  color: var(--bridal-text-soft);
+  font: 600 13px/1.2 var(--bridal-font-body);
+  text-decoration: none;
+}
+
+.bridal-footer-link:hover {
+  color: var(--bridal-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .bb-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .gt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gt-media-wrap {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 767px) {
+  .bliss-section,
+  .community-section,
+  .contact-section {
+    padding: 40px 16px 64px;
+  }
+
+  .bb-phone-frame {
+    width: 199px;
+    height: 370px;
+  }
+
+  .bb-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bb-tile.is-active {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-slide,
+  .bb-tile,
+  .rc-f1, .rc-f2, .rc-f3, .rc-f4, .rc-f5,
+  .rc-flip-inner,
+  .gt-flip-sheet,
+  .gt-backing,
+  .gt-grid {
+    animation: none !important;
+    transition: opacity 150ms ease !important;
+    transform: none !important;
+  }
+
+  .rc-face-back {
+    transform: none !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rc-flip.is-flipped .rc-face-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rc-flip.is-flipped .rc-face-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .community-section.is-settled .petal {
+    opacity: 0.45 !important;
   }
 }
 

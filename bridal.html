@@ -42,6 +42,15 @@
         <span class="bridal-motion-label">Pause animations</span>
       </button>
     </div>
+    <nav class="bridal-subnav" aria-label="Bridal page sections">
+      <a class="bridal-subnav-link" href="#bridesBookSection">Traditions</a>
+      <a class="bridal-subnav-link" href="#saveDateSection">Save Date</a>
+      <a class="bridal-subnav-link" href="#mb-moodboardSection">Moodboard</a>
+      <a class="bridal-subnav-link" href="#mb-brideChecklist">Checklist</a>
+      <a class="bridal-subnav-link" href="#bbSection">Bridal Bliss</a>
+      <a class="bridal-subnav-link" href="#rcSection">Community</a>
+      <a class="bridal-subnav-link" href="#gtSection">Contact &amp; Stores</a>
+    </nav>
   </header>
 
   <main class="bridal-main" id="traditions">
@@ -339,9 +348,315 @@
 
       <span class="sr-only" id="moodLive" aria-live="polite"></span>
     </section>
+
+    <!-- Phase 4: Bride's Checklist — 5 categories, bcDrift, bcInvite (2× then stop), "x of 5" counter -->
+    <section
+      class="checklist-section"
+      id="mb-brideChecklist"
+      aria-labelledby="checklist-heading"
+    >
+      <div class="bc-header">
+        <p class="traditions-eyebrow">IRAA Bridal Planner</p>
+        <h2 class="bc-title" id="checklist-heading">Bride's Checklist</h2>
+        <p class="bc-subtitle">
+          Tick off each wedding essential as you plan. <strong>Demo only</strong> — progress stays in this session.
+        </p>
+
+        <div class="bc-progress-bar" aria-live="polite">
+          <span class="bc-counter" id="bcProgress">0 of 5</span>
+          <span class="bc-progress-label">essentials ready</span>
+          <div class="bc-meter" aria-hidden="true">
+            <span class="bc-meter-fill" id="bcMeterFill"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc-grid" id="bcGrid" data-ambient-layer>
+        <label class="bc-item bc-drift-1" data-bc-id="attire">
+          <input class="bc-checkbox sr-only" type="checkbox" value="attire">
+          <div class="bc-cut">
+            <div class="bc-img-wrap">
+              <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: checklist-attire.webp">
+                <span>checklist-attire.webp</span>
+              </div>
+            </div>
+            <span class="bc-tick" aria-hidden="true">
+              <svg class="bridal-icon" viewBox="0 0 256 256" focusable="false">
+                <path d="M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z"/>
+              </svg>
+            </span>
+          </div>
+          <span class="bc-tag">Attire</span>
+        </label>
+
+        <label class="bc-item bc-drift-2" data-bc-id="makeup">
+          <input class="bc-checkbox sr-only" type="checkbox" value="makeup">
+          <div class="bc-cut">
+            <div class="bc-img-wrap">
+              <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: checklist-makeup.webp">
+                <span>checklist-makeup.webp</span>
+              </div>
+            </div>
+            <span class="bc-tick" aria-hidden="true">
+              <svg class="bridal-icon" viewBox="0 0 256 256" focusable="false">
+                <path d="M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z"/>
+              </svg>
+            </span>
+          </div>
+          <span class="bc-tag">Makeup</span>
+        </label>
+
+        <label class="bc-item bc-drift-3" data-bc-id="jewellery">
+          <input class="bc-checkbox sr-only" type="checkbox" value="jewellery">
+          <div class="bc-cut">
+            <div class="bc-img-wrap">
+              <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: checklist-jewellery.webp">
+                <span>checklist-jewellery.webp</span>
+              </div>
+            </div>
+            <span class="bc-tick" aria-hidden="true">
+              <svg class="bridal-icon" viewBox="0 0 256 256" focusable="false">
+                <path d="M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z"/>
+              </svg>
+            </span>
+          </div>
+          <span class="bc-tag">Jewellery</span>
+        </label>
+
+        <label class="bc-item bc-drift-4" data-bc-id="poses">
+          <input class="bc-checkbox sr-only" type="checkbox" value="poses">
+          <div class="bc-cut">
+            <div class="bc-img-wrap">
+              <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: checklist-poses.webp">
+                <span>checklist-poses.webp</span>
+              </div>
+            </div>
+            <span class="bc-tick" aria-hidden="true">
+              <svg class="bridal-icon" viewBox="0 0 256 256" focusable="false">
+                <path d="M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z"/>
+              </svg>
+            </span>
+          </div>
+          <span class="bc-tag">Photography Poses</span>
+        </label>
+
+        <label class="bc-item bc-drift-5" data-bc-id="venue">
+          <input class="bc-checkbox sr-only" type="checkbox" value="venue">
+          <div class="bc-cut">
+            <div class="bc-img-wrap">
+              <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: checklist-venue.webp">
+                <span>checklist-venue.webp</span>
+              </div>
+            </div>
+            <span class="bc-tick" aria-hidden="true">
+              <svg class="bridal-icon" viewBox="0 0 256 256" focusable="false">
+                <path d="M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z"/>
+              </svg>
+            </span>
+          </div>
+          <span class="bc-tag">Venue</span>
+        </label>
+      </div>
+
+      <div class="bc-actions">
+        <button class="mood-cta mood-cta-secondary" type="button" id="bcResetBtn">Reset Checklist</button>
+      </div>
+
+      <!-- Results summary revealed via transform + opacity (420ms, never max-height) -->
+      <div class="bc-results" id="bcResults" hidden>
+        <h3 class="bc-results-title" id="bcResultsTitle">Your checklist summary</h3>
+        <ul class="bc-results-list" id="bcResultsList"></ul>
+      </div>
+
+      <span class="sr-only" id="bcLive" aria-live="polite"></span>
+    </section>
+
+    <!-- Phase 5: Bridal Bliss — looping visual from our own images + Pause button + category rail -->
+    <section
+      class="bliss-section"
+      id="bbSection"
+      aria-labelledby="bliss-heading"
+    >
+      <div class="bb-header">
+        <p class="traditions-eyebrow">IRAA Bridal Styling</p>
+        <h2 class="bb-title" id="bliss-heading">Bridal Bliss</h2>
+        <p class="bb-subtitle">
+          A gentle look through wedding silhouettes, heirloom gold, and natural diamonds.
+        </p>
+      </div>
+
+      <div class="bb-stage">
+        <div class="bb-phone-frame" id="bbFrame" data-ambient-layer>
+          <div class="bb-slides" id="bbSlides">
+            <img class="bb-slide is-active" src="assets/wedding.webp" width="1200" height="800" alt="Wedding bridal gold and emerald necklace look" loading="lazy">
+            <img class="bb-slide" src="assets/gold.webp" width="1200" height="900" alt="22K festive gold bib necklace and earrings" loading="lazy">
+            <img class="bb-slide" src="assets/diamond.webp" width="1200" height="900" alt="Natural diamond necklace and evening rings" loading="lazy">
+            <img class="bb-slide" src="assets/gender-women.webp" width="864" height="1152" alt="Emerald saree styled with traditional gold jewellery" loading="lazy">
+          </div>
+
+          <button
+            class="bb-pause-btn"
+            type="button"
+            id="bbPauseBtn"
+            aria-label="Pause Bridal Bliss loop"
+            aria-pressed="false"
+          >
+            <svg class="bridal-icon icon-pause" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path d="M104 48v160a8 8 0 0 1-16 0V48a8 8 0 0 1 16 0m64-8a8 8 0 0 0-8 8v160a8 8 0 0 0 16 0V48a8 8 0 0 0-8-8"/>
+            </svg>
+            <svg class="bridal-icon icon-play" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path d="M232.4 114.49 88.32 26.35a16 16 0 0 0-16.2-.3A15.86 15.86 0 0 0 64 39.87v176.26A15.94 15.94 0 0 0 80 232a16.07 16.07 0 0 0 8.36-2.35l144.04-88.14a15.81 15.81 0 0 0 0-27Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="bb-rail-wrap">
+          <div class="bb-caption-box" id="bbCaptionBox" aria-live="polite">
+            <h3 class="bb-cap-title" id="bbCapTitle">Wedding Heritage</h3>
+            <p class="bb-cap-copy" id="bbCapCopy">Layered antique gold necklaces and emerald drops styled for the ceremony.</p>
+          </div>
+
+          <div class="bb-rail" role="tablist" aria-label="Choose Bridal Bliss story">
+            <button class="bb-tile is-active" type="button" role="tab" aria-selected="true" data-bb-index="0">
+              <span class="bb-tile-frame">
+                <img src="assets/wedding.webp" alt="" aria-hidden="true" loading="lazy">
+              </span>
+              <span class="bb-tile-label">Wedding</span>
+            </button>
+            <button class="bb-tile" type="button" role="tab" aria-selected="false" data-bb-index="1">
+              <span class="bb-tile-frame">
+                <img src="assets/gold.webp" alt="" aria-hidden="true" loading="lazy">
+              </span>
+              <span class="bb-tile-label">Gold</span>
+            </button>
+            <button class="bb-tile" type="button" role="tab" aria-selected="false" data-bb-index="2">
+              <span class="bb-tile-frame">
+                <img src="assets/diamond.webp" alt="" aria-hidden="true" loading="lazy">
+              </span>
+              <span class="bb-tile-label">Diamonds</span>
+            </button>
+            <button class="bb-tile" type="button" role="tab" aria-selected="false" data-bb-index="3">
+              <span class="bb-tile-frame">
+                <img src="assets/gender-women.webp" alt="" aria-hidden="true" loading="lazy">
+              </span>
+              <span class="bb-tile-label">Silk &amp; Gold</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase 6a: Community block over settling rose-petal background + 3D seal card -->
+    <section
+      class="community-section"
+      id="rcSection"
+      aria-labelledby="community-heading"
+    >
+      <div class="rc-petals" id="rcPetals" aria-hidden="true">
+        <span class="petal rc-f1"></span>
+        <span class="petal rc-f2"></span>
+        <span class="petal rc-f3"></span>
+        <span class="petal rc-f4"></span>
+        <span class="petal rc-f5"></span>
+      </div>
+
+      <div class="rc-header">
+        <p class="traditions-eyebrow">IRAA Circle</p>
+        <h2 class="rc-title" id="community-heading">Join Our Bridal Community</h2>
+        <p class="rc-subtitle">
+          Receive styling notes and seasonal bridal previews. <strong>Demo only</strong> — nothing is sent or stored.
+        </p>
+      </div>
+
+      <div class="rc-flip" id="rcFlip">
+        <div class="rc-flip-inner" id="rcFlipInner">
+          <div class="rc-face rc-face-front" id="rcFaceFront">
+            <form class="std-card rc-form" id="rcForm" novalidate>
+              <div class="std-field">
+                <label class="std-label" for="rcNameInput">Your name</label>
+                <input class="std-input" id="rcNameInput" type="text" maxlength="60" placeholder="e.g. Meera" required>
+              </div>
+              <div class="std-field">
+                <label class="std-label" for="rcEmailInput">Email address</label>
+                <input class="std-input" id="rcEmailInput" type="email" maxlength="100" placeholder="you@example.com" required>
+              </div>
+              <p class="std-error" id="rcError" role="alert" hidden></p>
+              <button class="std-btn-seal" id="rcSubmitBtn" type="submit">Join the Circle</button>
+            </form>
+          </div>
+
+          <div class="rc-face rc-face-back" id="rcFaceBack" aria-hidden="true">
+            <div class="std-card rc-cert-card">
+              <div class="std-wax-seal rc-seal" id="rcSeal" aria-hidden="true">
+                <span>IRAA</span>
+              </div>
+              <p class="std-card-eyebrow">Welcome to IRAA Circle</p>
+              <h3 class="std-names" id="rcCertName">Honoured Guest</h3>
+              <p class="rc-cert-copy">
+                Your demo invitation card is sealed locally. No email was sent or stored.
+              </p>
+              <button class="std-btn-edit" id="rcResetBtn" type="button">Close Card</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <span class="sr-only" id="rcLive" aria-live="polite"></span>
+    </section>
+
+    <!-- Phase 6b: Three contact buttons & store locator tabbed card (gtFlipPageUp 680ms) -->
+    <section
+      class="contact-section"
+      id="gtSection"
+      aria-labelledby="contact-heading"
+    >
+      <div class="gt-header">
+        <p class="traditions-eyebrow">Concierge &amp; Boutiques</p>
+        <h2 class="gt-title" id="contact-heading">Plan Your Visit</h2>
+        <p class="gt-subtitle">
+          Choose how you would like to connect with our bridal specialists. Demo directory only.
+        </p>
+      </div>
+
+      <div class="gt-tabs" role="tablist" aria-label="Contact options">
+        <button class="gt-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="gtCard" data-gt-tab="appointment">
+          Book Appointment
+        </button>
+        <button class="gt-tab" type="button" role="tab" aria-selected="false" aria-controls="gtCard" data-gt-tab="expert">
+          Talk to an Expert
+        </button>
+        <button class="gt-tab" type="button" role="tab" aria-selected="false" aria-controls="gtCard" data-gt-tab="store">
+          Find a Store
+        </button>
+      </div>
+
+      <div class="gt-card" id="gtCard">
+        <div class="gt-backing" id="gtBacking">
+          <div class="gt-grid" id="gtGrid">
+            <div class="gt-media-wrap">
+              <img class="gt-media" id="gtImage" src="assets/panel-exchange.webp" width="1344" height="756" alt="Bridal specialist counter at an IRAA boutique" loading="lazy">
+            </div>
+            <div class="gt-body" id="gtBody"></div>
+          </div>
+        </div>
+        <div class="gt-flip-sheet" id="gtFlipSheet" aria-hidden="true">
+          <span class="gt-flip-shade" id="gtFlipShade"></span>
+        </div>
+      </div>
+
+      <span class="sr-only" id="gtLive" aria-live="polite"></span>
+    </section>
   </main>
 
   <footer class="bridal-footer">
+    <div class="bridal-footer-links">
+      <a class="bridal-footer-link" href="index.html">IRAA Home</a>
+      <a class="bridal-footer-link" href="index.html#collections">Collections</a>
+      <a class="bridal-footer-link" href="index.html#categories">Categories</a>
+      <a class="bridal-footer-link" href="#bridesBookSection">Traditions</a>
+      <a class="bridal-footer-link" href="#saveDateSection">Save Date</a>
+      <a class="bridal-footer-link" href="#gtSection">Store Locator</a>
+    </div>
     <p class="bridal-footer-note">IRAA Bridal is a demo project.</p>
   </footer>
 

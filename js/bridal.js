@@ -636,4 +636,410 @@
 
     renderBoard();
   }
+
+  // -------------------------------------------------------------------------
+  // 5. Phase 4: "Bride's Checklist" — 5 items, bcInvite (2× then stop), "x of 5"
+  // -------------------------------------------------------------------------
+  const bcSection = document.getElementById("mb-brideChecklist");
+  const bcProgress = document.getElementById("bcProgress");
+  const bcMeterFill = document.getElementById("bcMeterFill");
+  const bcResetBtn = document.getElementById("bcResetBtn");
+  const bcResults = document.getElementById("bcResults");
+  const bcResultsTitle = document.getElementById("bcResultsTitle");
+  const bcResultsList = document.getElementById("bcResultsList");
+  const bcLive = document.getElementById("bcLive");
+
+  if (bcSection && bcProgress && bcResults && bcResultsList) {
+    const CHECKLIST_NOTES = {
+      attire: "Attire — Match neckline depth and fabric tone to your heirloom necklace proportions.",
+      makeup: "Makeup — Plan trial lighting alongside your earrings and maang tikka.",
+      jewellery: "Jewellery — Layer choker, haram, and bangles for comfortable all-day balance.",
+      poses: "Photography Poses — Capture close detail portraits of rings, jhumkas, and draping.",
+      venue: "Venue — Consider brass lamps, daylight arches, or floral tones when choosing gold finish."
+    };
+
+    const items = Array.from(bcSection.querySelectorAll(".bc-item"));
+
+    // Trigger bcInvite pulse once section enters view (runs twice via CSS then stops)
+    if ("IntersectionObserver" in window && !reducedMotionQuery.matches) {
+      const bcObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              bcSection.classList.add("is-invited");
+              bcObs.unobserve(bcSection);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      bcObs.observe(bcSection);
+    }
+
+    const updateChecklist = () => {
+      const checkedKeys = [];
+      items.forEach((label) => {
+        const input = label.querySelector(".bc-checkbox");
+        const isChecked = Boolean(input && input.checked);
+        label.classList.toggle("is-checked", isChecked);
+        if (isChecked) checkedKeys.push(input.value);
+      });
+
+      const count = checkedKeys.length;
+      const total = items.length;
+
+      // Subtle 150ms counter tick
+      bcProgress.classList.add("is-ticking");
+      window.setTimeout(() => {
+        bcProgress.textContent = `${count} of ${total}`;
+        bcProgress.classList.remove("is-ticking");
+      }, 90);
+
+      if (bcMeterFill) {
+        bcMeterFill.style.transform = `scaleX(${count / total})`;
+      }
+
+      if (count > 0) {
+        bcResultsTitle.textContent =
+          count === total
+            ? "All 5 bridal essentials selected"
+            : `${count} of ${total} essentials selected`;
+        bcResultsList.innerHTML = checkedKeys
+          .map((key) => `<li>${CHECKLIST_NOTES[key] || key}</li>`)
+          .join("");
+        if (bcResults.hidden) {
+          bcResults.hidden = false;
+          void bcResults.offsetWidth;
+          bcResults.classList.add("is-open");
+        }
+      } else {
+        bcResults.classList.remove("is-open");
+        if (reducedMotionQuery.matches) {
+          bcResults.hidden = true;
+        } else {
+          window.setTimeout(() => {
+            if (!items.some((el) => el.querySelector(".bc-checkbox")?.checked)) {
+              bcResults.hidden = true;
+            }
+          }, 420);
+        }
+      }
+
+      if (bcLive) {
+        bcLive.textContent = `${count} of ${total} bridal essentials checked.`;
+      }
+    };
+
+    items.forEach((label) => {
+      const input = label.querySelector(".bc-checkbox");
+      if (input) {
+        input.addEventListener("change", updateChecklist);
+      }
+    });
+
+    if (bcResetBtn) {
+      bcResetBtn.addEventListener("click", () => {
+        items.forEach((label) => {
+          const input = label.querySelector(".bc-checkbox");
+          if (input) input.checked = false;
+        });
+        updateChecklist();
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 6. Phase 5: "Bridal Bliss" — looping visual + Pause/Play + category rail
+  // -------------------------------------------------------------------------
+  const bbFrame = document.getElementById("bbFrame");
+  const bbPauseBtn = document.getElementById("bbPauseBtn");
+  const bbSlides = Array.from(document.querySelectorAll(".bb-slide"));
+  const bbTiles = Array.from(document.querySelectorAll(".bb-tile"));
+  const bbCapTitle = document.getElementById("bbCapTitle");
+  const bbCapCopy = document.getElementById("bbCapCopy");
+
+  if (bbFrame && bbSlides.length > 0) {
+    const BB_META = [
+      { title: "Wedding Heritage", copy: "Layered antique gold necklaces and emerald drops styled for the ceremony." },
+      { title: "Festive 22K Gold", copy: "Broad sculpted bib necklaces paired with luminous drop earrings." },
+      { title: "Natural Diamonds", copy: "Delicate brilliance crafted to catch soft evening light." },
+      { title: "Silk & Gold", copy: "Traditional bridal silhouettes paired with handwoven emerald silk." }
+    ];
+
+    let bbIndex = 0;
+    let bbPaused = reducedMotionQuery.matches;
+    let bbInView = false;
+    let bbTimer = null;
+
+    const setBbSlide = (idx) => {
+      bbIndex = (idx + bbSlides.length) % bbSlides.length;
+      bbSlides.forEach((img, i) => img.classList.toggle("is-active", i === bbIndex));
+      bbTiles.forEach((tile, i) => {
+        const active = i === bbIndex;
+        tile.classList.toggle("is-active", active);
+        tile.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (bbCapTitle) bbCapTitle.textContent = BB_META[bbIndex].title;
+      if (bbCapCopy) bbCapCopy.textContent = BB_META[bbIndex].copy;
+    };
+
+    const syncBbPause = () => {
+      bbFrame.classList.toggle("is-loop-paused", bbPaused || userPausedAll);
+      if (bbPauseBtn) {
+        bbPauseBtn.setAttribute("aria-pressed", bbPaused ? "true" : "false");
+        bbPauseBtn.setAttribute(
+          "aria-label",
+          bbPaused ? "Play Bridal Bliss loop" : "Pause Bridal Bliss loop"
+        );
+      }
+    };
+
+    const stopBbLoop = () => {
+      if (bbTimer) {
+        window.clearInterval(bbTimer);
+        bbTimer = null;
+      }
+    };
+
+    const startBbLoop = () => {
+      stopBbLoop();
+      if (bbPaused || userPausedAll || reducedMotionQuery.matches || !bbInView) return;
+      bbTimer = window.setInterval(() => setBbSlide(bbIndex + 1), 3600);
+    };
+
+    if (bbPauseBtn) {
+      bbPauseBtn.addEventListener("click", () => {
+        bbPaused = !bbPaused;
+        syncBbPause();
+        if (bbPaused) stopBbLoop();
+        else startBbLoop();
+      });
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        syncBbPause();
+        if (userPausedAll) stopBbLoop();
+        else startBbLoop();
+      });
+    }
+
+    bbTiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const idx = Number(tile.dataset.bbIndex);
+        if (!Number.isNaN(idx)) {
+          setBbSlide(idx);
+          startBbLoop();
+        }
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const bbObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            bbInView = entry.isIntersecting;
+            if (bbInView) startBbLoop();
+            else stopBbLoop();
+          });
+        },
+        { threshold: 0.2 }
+      );
+      bbObs.observe(bbFrame);
+    } else {
+      bbInView = true;
+      startBbLoop();
+    }
+
+    syncBbPause();
+  }
+
+  // -------------------------------------------------------------------------
+  // 7. Phase 6a: Community block (settling petals + 3D wax seal flip)
+  // -------------------------------------------------------------------------
+  const rcSection = document.getElementById("rcSection");
+  const rcFlip = document.getElementById("rcFlip");
+  const rcForm = document.getElementById("rcForm");
+  const rcNameInput = document.getElementById("rcNameInput");
+  const rcEmailInput = document.getElementById("rcEmailInput");
+  const rcError = document.getElementById("rcError");
+  const rcFaceFront = document.getElementById("rcFaceFront");
+  const rcFaceBack = document.getElementById("rcFaceBack");
+  const rcCertName = document.getElementById("rcCertName");
+  const rcResetBtn = document.getElementById("rcResetBtn");
+  const rcLive = document.getElementById("rcLive");
+
+  if (rcSection) {
+    if ("IntersectionObserver" in window) {
+      const rcObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              rcSection.classList.add("is-settled");
+              rcObs.unobserve(rcSection);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      rcObs.observe(rcSection);
+    } else {
+      rcSection.classList.add("is-settled");
+    }
+  }
+
+  if (rcFlip && rcForm) {
+    rcFaceBack.setAttribute("inert", "");
+
+    const setRcFlipped = (flipped) => {
+      rcFlip.classList.toggle("is-flipped", flipped);
+      rcFaceFront.setAttribute("aria-hidden", flipped ? "true" : "false");
+      rcFaceBack.setAttribute("aria-hidden", flipped ? "false" : "true");
+      if (flipped) {
+        rcFaceFront.setAttribute("inert", "");
+        rcFaceBack.removeAttribute("inert");
+      } else {
+        rcFaceBack.setAttribute("inert", "");
+        rcFaceFront.removeAttribute("inert");
+      }
+    };
+
+    rcForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = rcNameInput ? rcNameInput.value.trim() : "";
+      const email = rcEmailInput ? rcEmailInput.value.trim() : "";
+      if (!name || !email || !email.includes("@")) {
+        rcError.textContent = "Please enter your name and a valid email address (demo only).";
+        rcError.hidden = false;
+        return;
+      }
+      rcError.hidden = true;
+      if (rcCertName) rcCertName.textContent = name;
+      setRcFlipped(true);
+      if (rcLive) rcLive.textContent = `Welcome to IRAA Circle, ${name}. Demo card sealed.`;
+    });
+
+    if (rcResetBtn) {
+      rcResetBtn.addEventListener("click", () => {
+        setRcFlipped(false);
+        if (rcLive) rcLive.textContent = "Returned to community form.";
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 8. Phase 6b: Contact / Store Locator tabbed card (gtFlipPageUp 680ms)
+  // -------------------------------------------------------------------------
+  const gtTabs = Array.from(document.querySelectorAll(".gt-tab"));
+  const gtBacking = document.getElementById("gtBacking");
+  const gtGrid = document.getElementById("gtGrid");
+  const gtImage = document.getElementById("gtImage");
+  const gtBody = document.getElementById("gtBody");
+  const gtFlipSheet = document.getElementById("gtFlipSheet");
+  const gtLive = document.getElementById("gtLive");
+
+  if (gtTabs.length > 0 && gtBody) {
+    const GT_DATA = {
+      appointment: {
+        img: "assets/panel-exchange.webp",
+        alt: "Bridal specialist consultation at an IRAA boutique",
+        title: "Book a Private Appointment",
+        copy: "Reserve unhurried time with an IRAA bridal stylist to explore layered gold, diamond, and heirloom sets in person.",
+        ctaLabel: "Schedule Demo Visit",
+        ctaHref: "#saveDateSection"
+      },
+      expert: {
+        img: "assets/diamond-test-poster.webp",
+        alt: "IRAA jewellery expert examining a diamond ring under lamp light",
+        title: "Talk to a Bridal Expert",
+        copy: "Ask questions on carat clarity, weight balancing, and pairing traditional silhouettes with modern bridal attire.",
+        ctaLabel: "Explore Traditions",
+        ctaHref: "#bridesBookSection"
+      },
+      store: {
+        img: "assets/panel-gifting.webp",
+        alt: "IRAA boutique presentation box with gold bracelet",
+        title: "Find an IRAA Boutique",
+        copy: "Sample demo locations across India:",
+        stores: [
+          { name: "IRAA Flagship — Mumbai", addr: "Linking Road, Bandra West · Open 11 AM – 8:30 PM (Demo)" },
+          { name: "IRAA Heritage — Bengaluru", addr: "Indiranagar 100 Feet Road · Open 11 AM – 8:30 PM (Demo)" },
+          { name: "IRAA Atelier — New Delhi", addr: "South Extension Part II · Open 11 AM – 8:30 PM (Demo)" }
+        ]
+      }
+    };
+
+    let gtActive = "appointment";
+
+    const renderGtContent = (key) => {
+      const data = GT_DATA[key];
+      if (!data) return;
+      if (gtImage) {
+        gtImage.src = data.img;
+        gtImage.alt = data.alt;
+      }
+
+      if (data.stores) {
+        const listHtml = data.stores
+          .map(
+            (s) =>
+              `<li class="gt-store-item"><p class="gt-store-name">${s.name}</p><p class="gt-store-addr">${s.addr}</p></li>`
+          )
+          .join("");
+        gtBody.innerHTML = `
+          <h3 class="gt-body-title">${data.title}</h3>
+          <p class="gt-body-copy">${data.copy}</p>
+          <ul class="gt-store-list">${listHtml}</ul>
+        `;
+      } else {
+        gtBody.innerHTML = `
+          <h3 class="gt-body-title">${data.title}</h3>
+          <p class="gt-body-copy">${data.copy}</p>
+          <a class="gt-cta" href="${data.ctaHref}">${data.ctaLabel}</a>
+        `;
+      }
+    };
+
+    const switchGtTab = (key, { instant = false } = {}) => {
+      if (key === gtActive || !GT_DATA[key]) return;
+      gtActive = key;
+      gtTabs.forEach((t) => {
+        const active = t.dataset.gtTab === key;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      if (instant || reducedMotionQuery.matches || userPausedAll) {
+        renderGtContent(key);
+      } else {
+        if (gtFlipSheet) {
+          gtFlipSheet.classList.remove("is-flipping");
+          void gtFlipSheet.offsetWidth;
+          gtFlipSheet.classList.add("is-flipping");
+        }
+        if (gtBacking) {
+          gtBacking.classList.remove("is-reacting");
+          void gtBacking.offsetWidth;
+          gtBacking.classList.add("is-reacting");
+        }
+        if (gtGrid) {
+          gtGrid.classList.remove("is-settling");
+          void gtGrid.offsetWidth;
+          gtGrid.classList.add("is-settling");
+        }
+        window.setTimeout(() => renderGtContent(key), 180);
+      }
+
+      if (gtLive) gtLive.textContent = `Switched to ${GT_DATA[key].title}.`;
+    };
+
+    gtTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        switchGtTab(tab.dataset.gtTab, { instant: false });
+      });
+    });
+
+    // Honor hash shortcut like #gtSection?tab=store
+    renderGtContent("appointment");
+  }
 })();
