@@ -40,8 +40,11 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
   text-decoration: none;
   transition: transform var(--duration-instant) cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -69,7 +72,7 @@
   position: absolute;
   inset: 0;
   min-height: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 
 /* Interactive states */

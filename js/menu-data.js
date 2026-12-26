@@ -384,7 +384,7 @@ window.GEHNA_MENU_DATA = {
         id: "category",
         label: "Category",
         cards: [
-          { label: "All Bridal", href: "#wedding", img: "assets/menu-wed-all.webp" },
+          { label: "All Bridal", href: "bridal.html", img: "assets/menu-wed-all.webp" },
           { label: "Wedding Choker", href: "#wedding-choker", img: "assets/menu-wed-choker.webp" },
           { label: "Wedding Haram", href: "#wedding-haram", img: "assets/menu-wed-haram.webp" },
           { label: "Wedding Bangles", href: "#wedding-bangles", img: "assets/menu-wed-bangles.webp" },

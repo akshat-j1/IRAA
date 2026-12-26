@@ -1,7 +1,7 @@
-/* Hero carousel: natural aspect-ratio banners, peeking side slides, whole-image links, 44px diamond dots */
+/* Hero carousel: exact 5:2 height lock, 8px top gap, 24px to dot centres, 6px solid diamond dots */
 .hero {
   position: relative;
-  padding: var(--section-sm) 0 var(--section-md);
+  padding: var(--space-5) 0 var(--section-md);
   background: var(--color-page);
   overflow-x: clip;
 }
@@ -21,10 +21,9 @@
 }
 
 .hero-track {
-  --slide-gap: var(--section-sm);
   display: flex;
-  align-items: center;
-  gap: var(--slide-gap);
+  align-items: stretch;
+  gap: 1.6%;
   will-change: transform;
   transition: transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -35,26 +34,23 @@
 
 .hero-slide {
   position: relative;
-  flex: 0 0 min(80vw, 1080px);
-  border-radius: var(--radius-md);
+  flex: 0 0 83%;
+  aspect-ratio: 5 / 2;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
-  opacity: 0.72;
-  transform: scale(0.96);
-  transition:
-    opacity var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1),
-    transform var(--duration-normal) cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-slide.is-active {
-  opacity: 1;
-  transform: scale(1);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
 .hero-slide-link {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  border-radius: var(--radius-md);
+  height: 100%;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   text-decoration: none;
 }
@@ -65,28 +61,34 @@
 }
 
 .hero-media {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   pointer-events: none;
 }
 
-/* Missing asset box inside a hero slide keeps a sensible banner proportion */
+/* Missing asset box inside a hero slide cannot affect slide height */
 .hero-slide .asset-missing {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   min-height: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-size: var(--text-md);
 }
 
-/* Centred diamond dots with 44px minimum touch targets */
+/* 12px margin + 12px half-button height = 24px from banner bottom to dot centres */
 .hero-controls {
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: var(--space-8);
-  padding: 0 var(--section-sm);
+  padding: 0;
 }
 
 .hero-dots {
@@ -99,10 +101,10 @@
 
 .hero-dot {
   position: relative;
-  min-width: 44px;
-  min-height: 44px;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -114,53 +116,37 @@
 
 .hero-dot::before {
   content: "";
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--color-brand);
-  border-radius: var(--radius-xs);
-  background: transparent;
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--color-text-muted) 38%, transparent);
   transform: rotate(45deg);
-  transition:
-    background-color var(--duration-instant) cubic-bezier(0.22, 1, 0.36, 1),
-    transform var(--duration-fast) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color var(--duration-instant) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-dot:hover::before {
-  background: color-mix(in srgb, var(--color-brand) 30%, transparent);
+  background: color-mix(in srgb, var(--color-brand) 65%, transparent);
 }
 
 .hero-dot[aria-selected="true"]::before {
   background: var(--color-brand);
-  transform: rotate(45deg) scale(1.25);
+  transform: rotate(45deg);
 }
 
 .hero-dot:focus-visible {
   outline: 2px solid var(--color-brand);
-  outline-offset: -4px;
+  outline-offset: -2px;
   border-radius: var(--radius-xs);
 }
 
-/* Mobile */
+/* Below 768px: keep 5:2 ratio, one slide at about 92% width */
 @media (max-width: 767px) {
   .hero {
-    padding: var(--space-8) 0 var(--section-sm);
-  }
-
-  .hero-track {
-    --slide-gap: var(--space-8);
+    padding: var(--space-5) 0 var(--section-sm);
   }
 
   .hero-slide {
-    flex: 0 0 88vw;
-    border-radius: var(--radius-sm);
-  }
-
-  .hero-slide-link,
-  .hero-slide .asset-missing {
-    border-radius: var(--radius-sm);
-  }
-
-  .hero-controls {
-    padding: 0 var(--space-4);
+    flex: 0 0 92%;
   }
 }

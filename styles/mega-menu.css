@@ -206,11 +206,10 @@ button.header-nav-link[aria-expanded="true"]::after {
 .mega-image-card-media-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: color-mix(in srgb, var(--color-brand) 6%, var(--color-page));
-  border: 1px solid color-mix(in srgb, var(--color-brand) 12%, transparent);
 }
 
 .mega-cards-gifting .mega-image-card-media-wrap {

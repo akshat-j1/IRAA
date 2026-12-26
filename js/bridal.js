@@ -1,0 +1,639 @@
+// IRAA Bridal Page — Phase 1: Explore the Traditions book slider + global Pause animations toggle
+
+(() => {
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // -------------------------------------------------------------------------
+  // 1. Global "Pause animations" button (stops all ambient loops)
+  // -------------------------------------------------------------------------
+  const pauseBtn = document.getElementById("pause-animations-btn");
+  const pauseLabel = pauseBtn ? pauseBtn.querySelector(".bridal-motion-label") : null;
+  let userPausedAll = reducedMotionQuery.matches;
+
+  const syncPauseUI = () => {
+    document.body.classList.toggle("animations-paused", userPausedAll);
+    if (pauseBtn) {
+      pauseBtn.setAttribute("aria-pressed", userPausedAll ? "true" : "false");
+      pauseBtn.setAttribute(
+        "aria-label",
+        userPausedAll ? "Resume animations" : "Pause animations"
+      );
+    }
+    if (pauseLabel) {
+      pauseLabel.textContent = userPausedAll ? "Resume animations" : "Pause animations";
+    }
+  };
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      userPausedAll = !userPausedAll;
+      syncPauseUI();
+    });
+  }
+
+  reducedMotionQuery.addEventListener("change", (event) => {
+    if (event.matches) {
+      userPausedAll = true;
+      syncPauseUI();
+    }
+  });
+
+  syncPauseUI();
+
+  // Pause ambient petal layers whenever off-screen
+  const ambientLayers = Array.from(document.querySelectorAll("[data-ambient-layer]"));
+  if ("IntersectionObserver" in window && ambientLayers.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-paused-offscreen", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0 }
+    );
+    ambientLayers.forEach((el) => observer.observe(el));
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. Phase 1: "Explore the Traditions" book-style page-turn slider
+  // -------------------------------------------------------------------------
+  const TRADITIONS = [
+    {
+      num: "01 / 04",
+      chapter: "Chapter I",
+      title: "Bengali Bride",
+      copy: "Handcrafted gold chokers, layered sitahaars, and scalloped bangles paired with crimson silk and heirloom motifs.",
+      mainImg: "tradition-bengali.webp",
+      detailA: "tradition-bengali-detail-1.webp",
+      capA: "Layered gold",
+      detailB: "tradition-bengali-detail-2.webp",
+      capB: "Bridal bangles"
+    },
+    {
+      num: "02 / 04",
+      chapter: "Chapter II",
+      title: "South Indian Bride",
+      copy: "Temple-carved harams, antique gold kasu malas, and bell jhumkas illuminated by deep maroon Kanjeevaram silk.",
+      mainImg: "tradition-south.webp",
+      detailA: "tradition-south-detail-1.webp",
+      capA: "Temple haram",
+      detailB: "tradition-south-detail-2.webp",
+      capB: "Gold jhumkas"
+    },
+    {
+      num: "03 / 04",
+      chapter: "Chapter III",
+      title: "North Indian Bride",
+      copy: "Statement bridal chokers, polki-inspired drops, and stacked kadas styled for luminous evening pheras.",
+      mainImg: "tradition-north.webp",
+      detailA: "tradition-north-detail-1.webp",
+      capA: "Bridal choker",
+      detailB: "tradition-north-detail-2.webp",
+      capB: "Stacked kadas"
+    },
+    {
+      num: "04 / 04",
+      chapter: "Chapter IV",
+      title: "Marathi Bride",
+      copy: "Fine gold naths, pearl-trimmed thushis, and sculptural bangles echoing heritage craftsmanship with effortless grace.",
+      mainImg: "tradition-marathi.webp",
+      detailA: "tradition-marathi-detail-1.webp",
+      capA: "Pearl nath",
+      detailB: "tradition-marathi-detail-2.webp",
+      capB: "Heritage thushi"
+    }
+  ];
+
+  const bookOpen = document.getElementById("bookOpen");
+  const bookPrev = document.getElementById("bookPrev");
+  const bookNext = document.getElementById("bookNext");
+  const bookShelf = document.getElementById("bookShelf");
+  const bookTurnSheet = document.getElementById("bookTurnSheet");
+  const bookMainPhoto = document.getElementById("bookMainPhoto");
+  const bookPageNum = document.getElementById("bookPageNum");
+  const bookChapter = document.getElementById("bookChapter");
+  const bookTitle = document.getElementById("bookTitle");
+  const bookCopy = document.getElementById("bookCopy");
+  const bookPolaroids = document.getElementById("bookPolaroids");
+  const bookLive = document.getElementById("bookLive");
+
+  if (bookOpen && bookShelf) {
+    let currentIndex = 0;
+    let isTurning = false;
+
+    const makeMissingBox = (filename, small = false) => {
+      const box = document.createElement("div");
+      box.className = small ? "bridal-missing bridal-missing-sm" : "bridal-missing";
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", `Missing image: ${filename}`);
+      const span = document.createElement("span");
+      span.textContent = filename;
+      box.appendChild(span);
+      return box;
+    };
+
+    const renderShelf = () => {
+      bookShelf.innerHTML = "";
+      for (let step = 0; step < TRADITIONS.length - 1; step++) {
+        const idx = (currentIndex + 1 + step) % TRADITIONS.length;
+        const item = TRADITIONS[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "book-spine-btn";
+        btn.dataset.step = String(step);
+        btn.setAttribute("aria-label", `Open ${item.title}`);
+
+        const indexEl = document.createElement("span");
+        indexEl.className = "book-spine-index";
+        indexEl.textContent = String(idx + 1).padStart(2, "0");
+
+        const labelEl = document.createElement("span");
+        labelEl.className = "book-spine-label";
+        labelEl.textContent = item.title;
+
+        btn.append(labelEl, indexEl);
+        btn.addEventListener("click", () => goTo(idx));
+        bookShelf.appendChild(btn);
+      }
+    };
+
+    const renderSpread = (index) => {
+      const item = TRADITIONS[index];
+      bookMainPhoto.replaceChildren(makeMissingBox(item.mainImg, false));
+      bookPageNum.textContent = item.num;
+      bookChapter.textContent = item.chapter;
+      bookTitle.textContent = item.title;
+      bookCopy.textContent = item.copy;
+
+      const polaroids = bookPolaroids.querySelectorAll(".book-polaroid");
+      if (polaroids[0]) {
+        polaroids[0].querySelector(".book-polaroid-img").replaceChildren(makeMissingBox(item.detailA, true));
+        polaroids[0].querySelector(".book-polaroid-caption").textContent = item.capA;
+      }
+      if (polaroids[1]) {
+        polaroids[1].querySelector(".book-polaroid-img").replaceChildren(makeMissingBox(item.detailB, true));
+        polaroids[1].querySelector(".book-polaroid-caption").textContent = item.capB;
+      }
+
+      renderShelf();
+      if (bookLive) {
+        bookLive.textContent = `${item.title}, page ${index + 1} of ${TRADITIONS.length}`;
+      }
+    };
+
+    const goTo = (targetIdx, { instant = false } = {}) => {
+      const nextIdx = (targetIdx + TRADITIONS.length) % TRADITIONS.length;
+      if (nextIdx === currentIndex || isTurning) return;
+
+      const noTurn = instant || reducedMotionQuery.matches || userPausedAll;
+      if (noTurn) {
+        currentIndex = nextIdx;
+        renderSpread(currentIndex);
+        return;
+      }
+
+      isTurning = true;
+      // Measured sequence: fade out (250ms), book tilt (-16deg, 900ms), sweep sheet (850ms), fade in (450ms delay 120ms)
+      bookOpen.classList.add("is-fading-out", "is-turning");
+      if (bookTurnSheet) {
+        bookTurnSheet.classList.remove("is-sweeping");
+        void bookTurnSheet.offsetWidth;
+        bookTurnSheet.classList.add("is-sweeping");
+      }
+
+      window.setTimeout(() => {
+        currentIndex = nextIdx;
+        renderSpread(currentIndex);
+      }, 360);
+
+      window.setTimeout(() => {
+        bookOpen.classList.remove("is-turning");
+      }, 500);
+
+      window.setTimeout(() => {
+        bookOpen.classList.remove("is-fading-out");
+        if (bookTurnSheet) bookTurnSheet.classList.remove("is-sweeping");
+        isTurning = false;
+      }, 860);
+    };
+
+    if (bookPrev) bookPrev.addEventListener("click", () => goTo(currentIndex - 1));
+    if (bookNext) bookNext.addEventListener("click", () => goTo(currentIndex + 1));
+
+    // Keyboard navigation (instant snap per motion principles)
+    const stage = document.getElementById("bookStage");
+    if (stage) {
+      stage.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          goTo(currentIndex - 1, { instant: true });
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          goTo(currentIndex + 1, { instant: true });
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          goTo(0, { instant: true });
+        } else if (event.key === "End") {
+          event.preventDefault();
+          goTo(TRADITIONS.length - 1, { instant: true });
+        }
+      });
+    }
+
+    // Touch / pointer swipe
+    let pointerStartX = null;
+    bookOpen.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button, a")) return;
+      pointerStartX = event.clientX;
+    });
+    bookOpen.addEventListener("pointerup", (event) => {
+      if (pointerStartX === null) return;
+      const dx = event.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(dx) > 48) {
+        goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    });
+    bookOpen.addEventListener("pointercancel", () => {
+      pointerStartX = null;
+    });
+
+    renderSpread(0);
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. Phase 2: "Save Your Date" 3D card flip (1150ms), strips swap, live countdown
+  // -------------------------------------------------------------------------
+  const stdFlip = document.getElementById("stdFlip");
+  const stdForm = document.getElementById("stdForm");
+  const stdDateInput = document.getElementById("stdDateInput");
+  const stdNamesInput = document.getElementById("stdNamesInput");
+  const stdError = document.getElementById("stdError");
+  const stdFaceFront = document.getElementById("stdFaceFront");
+  const stdFaceBack = document.getElementById("stdFaceBack");
+  const stdDisplayNames = document.getElementById("stdDisplayNames");
+  const stdDisplayDate = document.getElementById("stdDisplayDate");
+  const stdEditBtn = document.getElementById("stdEditBtn");
+  const stdLive = document.getElementById("stdLive");
+  const cdDays = document.getElementById("cdDays");
+  const cdHours = document.getElementById("cdHours");
+  const cdMins = document.getElementById("cdMins");
+  const cdSecs = document.getElementById("cdSecs");
+
+  const stdStripsWrap = document.getElementById("stdStrips");
+  const stripA = document.getElementById("stripA");
+  const stripB = document.getElementById("stripB");
+
+  // Alternating photo strips swap every 3800ms (1500ms transition), paused off-screen / toggled / reduced motion
+  if (stdStripsWrap && stripA && stripB) {
+    let stripsInView = false;
+    let stripTimer = null;
+
+    const swapStrips = () => {
+      if (!stripsInView || userPausedAll || reducedMotionQuery.matches) return;
+      const aFront = stripA.classList.contains("at-front");
+      stripA.classList.toggle("at-front", !aFront);
+      stripA.classList.toggle("at-back", aFront);
+      stripB.classList.toggle("at-front", aFront);
+      stripB.classList.toggle("at-back", !aFront);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const stripObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            stripsInView = entry.isIntersecting;
+          });
+        },
+        { threshold: 0.1 }
+      );
+      stripObs.observe(stdStripsWrap);
+    } else {
+      stripsInView = true;
+    }
+
+    stripTimer = window.setInterval(swapStrips, 3800);
+    window.addEventListener("beforeunload", () => {
+      if (stripTimer) window.clearInterval(stripTimer);
+    });
+  }
+
+  if (stdFlip && stdForm && stdDateInput) {
+    // Sensible default: 60 days from today so user can click straight away
+    const defaultDate = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000);
+    const pad = (n) => String(n).padStart(2, "0");
+    stdDateInput.value = `${defaultDate.getFullYear()}-${pad(defaultDate.getMonth() + 1)}-${pad(defaultDate.getDate())}`;
+
+    let countdownTimer = null;
+    let targetTimestamp = null;
+
+    const tickCountdown = () => {
+      if (!targetTimestamp) return;
+      const diff = Math.max(0, targetTimestamp - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      cdDays.textContent = pad(days);
+      cdHours.textContent = pad(hours);
+      cdMins.textContent = pad(mins);
+      cdSecs.textContent = pad(secs);
+    };
+
+    const setFlipped = (flipped) => {
+      stdFlip.classList.toggle("is-flipped", flipped);
+      stdFaceFront.setAttribute("aria-hidden", flipped ? "true" : "false");
+      stdFaceBack.setAttribute("aria-hidden", flipped ? "false" : "true");
+      if (flipped) {
+        stdFaceFront.setAttribute("inert", "");
+        stdFaceBack.removeAttribute("inert");
+        if (stdEditBtn) {
+          window.setTimeout(() => stdEditBtn.focus({ preventScroll: true }), 400);
+        }
+      } else {
+        stdFaceBack.setAttribute("inert", "");
+        stdFaceFront.removeAttribute("inert");
+        if (stdDateInput) {
+          window.setTimeout(() => stdDateInput.focus({ preventScroll: true }), 400);
+        }
+      }
+    };
+
+    stdFaceBack.setAttribute("inert", "");
+
+    stdForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const rawDate = stdDateInput.value;
+      if (!rawDate) {
+        stdError.textContent = "Please choose a wedding date to preview your countdown.";
+        stdError.hidden = false;
+        stdDateInput.focus();
+        return;
+      }
+
+      const [yr, mo, dy] = rawDate.split("-").map(Number);
+      const chosen = new Date(yr, mo - 1, dy, 0, 0, 0);
+      if (Number.isNaN(chosen.getTime())) {
+        stdError.textContent = "Please enter a valid date.";
+        stdError.hidden = false;
+        stdDateInput.focus();
+        return;
+      }
+
+      stdError.hidden = true;
+      targetTimestamp = chosen.getTime();
+
+      const names = (stdNamesInput && stdNamesInput.value.trim()) || "Your Celebration";
+      stdDisplayNames.textContent = names;
+      stdDisplayDate.textContent = chosen.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      tickCountdown();
+      if (countdownTimer) window.clearInterval(countdownTimer);
+      countdownTimer = window.setInterval(tickCountdown, 1000);
+
+      setFlipped(true);
+      if (stdLive) {
+        stdLive.textContent = `Save the Date card sealed for ${names}, ${stdDisplayDate.textContent}.`;
+      }
+    });
+
+    if (stdEditBtn) {
+      stdEditBtn.addEventListener("click", () => {
+        if (countdownTimer) {
+          window.clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        setFlipped(false);
+        if (stdLive) stdLive.textContent = "Returned to date form.";
+      });
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Phase 3: "Wedding Moodboard" — pinned cards, add, drag + buttons, reset
+  // -------------------------------------------------------------------------
+  const moodStage = document.getElementById("moodStage");
+  const moodBoard = document.getElementById("moodBoard");
+  const moodAddToggle = document.getElementById("moodAddToggle");
+  const moodPickerDrawer = document.getElementById("moodPickerDrawer");
+  const moodDrawerClose = document.getElementById("moodDrawerClose");
+  const moodResetBtn = document.getElementById("moodResetBtn");
+  const moodNoteForm = document.getElementById("moodNoteForm");
+  const moodNoteInput = document.getElementById("moodNoteInput");
+  const moodLive = document.getElementById("moodLive");
+
+  if (moodStage && moodBoard) {
+    const INITIAL_ITEMS = [
+      { id: "mi-1", type: "photo", img: "mood-bridal-crimson.webp", cap: "Crimson silk & gold", rot: -5.0 },
+      { id: "mi-2", type: "photo", img: "mood-polki-set.webp", cap: "Evening heirloom set", rot: 4.0 },
+      { id: "mi-3", type: "note", text: "Warm brass lamps & soft jasmine garlands", rot: 3.5 },
+      { id: "mi-4", type: "photo", img: "mood-bangles-stack.webp", cap: "Stacked bridal kadas", rot: -3.0 },
+      { id: "mi-5", type: "note", text: "Ivory morning mehendi with delicate studs", rot: 5.0 },
+      { id: "mi-6", type: "photo", img: "mood-jhumkas.webp", cap: "Sculpted temple jhumkas", rot: -4.5 }
+    ];
+
+    let boardItems = INITIAL_ITEMS.map((item) => ({ ...item, dx: 0, dy: 0 }));
+    let nextId = 10;
+
+    // Scroll settle state (.is-settled)
+    if ("IntersectionObserver" in window) {
+      const moodObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              moodStage.classList.add("is-settled");
+              moodObs.unobserve(moodStage);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      moodObs.observe(moodStage);
+    } else {
+      moodStage.classList.add("is-settled");
+    }
+
+    const applyItemTransform = (el, item) => {
+      el.style.transform = `translate3d(${item.dx}px, ${item.dy}px, 0) rotate(${item.rot}deg)`;
+    };
+
+    const announceMood = (msg) => {
+      if (moodLive) moodLive.textContent = msg;
+    };
+
+    const renderBoard = () => {
+      moodBoard.innerHTML = "";
+      boardItems.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "mood-item";
+        card.dataset.itemId = item.id;
+        card.setAttribute("aria-label", item.type === "photo" ? item.cap : item.text);
+        applyItemTransform(card, item);
+
+        if (item.type === "photo") {
+          const mediaWrap = document.createElement("div");
+          mediaWrap.className = "mood-item-photo";
+          const box = document.createElement("div");
+          box.className = "bridal-missing bridal-missing-sm";
+          box.setAttribute("role", "img");
+          box.setAttribute("aria-label", `Missing image: ${item.img}`);
+          const s = document.createElement("span");
+          s.textContent = item.img;
+          box.appendChild(s);
+          mediaWrap.appendChild(box);
+
+          const cap = document.createElement("p");
+          cap.className = "mood-item-caption";
+          cap.textContent = item.cap;
+          card.append(mediaWrap, cap);
+        } else {
+          const noteBody = document.createElement("p");
+          noteBody.className = "mood-item-note-body";
+          noteBody.textContent = item.text;
+          card.appendChild(noteBody);
+        }
+
+        // Accessible button alternatives to dragging
+        const controls = document.createElement("div");
+        controls.className = "mood-item-controls";
+        const nudges = [
+          { label: "←", aria: "Move left", dx: -24, dy: 0 },
+          { label: "↑", aria: "Move up", dx: 0, dy: -20 },
+          { label: "↓", aria: "Move down", dx: 0, dy: 20 },
+          { label: "→", aria: "Move right", dx: 24, dy: 0 }
+        ];
+        nudges.forEach((n) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mood-nudge-btn";
+          btn.textContent = n.label;
+          btn.setAttribute("aria-label", `${n.aria}: ${item.type === "photo" ? item.cap : item.text}`);
+          btn.addEventListener("click", () => {
+            item.dx = Math.max(-160, Math.min(160, item.dx + n.dx));
+            item.dy = Math.max(-100, Math.min(100, item.dy + n.dy));
+            applyItemTransform(card, item);
+            announceMood(`Moved ${item.type === "photo" ? item.cap : "note"}.`);
+          });
+          controls.appendChild(btn);
+        });
+
+        card.appendChild(controls);
+
+        // Pointer drag (direct transform updates for 60fps)
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let baseDx = 0;
+        let baseDy = 0;
+
+        card.addEventListener("pointerdown", (event) => {
+          if (event.target.closest("button, a, input")) return;
+          dragging = true;
+          startX = event.clientX;
+          startY = event.clientY;
+          baseDx = item.dx;
+          baseDy = item.dy;
+          card.classList.add("is-dragging");
+          card.setPointerCapture(event.pointerId);
+        });
+
+        card.addEventListener("pointermove", (event) => {
+          if (!dragging) return;
+          item.dx = Math.max(-180, Math.min(180, baseDx + (event.clientX - startX)));
+          item.dy = Math.max(-120, Math.min(120, baseDy + (event.clientY - startY)));
+          applyItemTransform(card, item);
+        });
+
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          card.classList.remove("is-dragging");
+        };
+        card.addEventListener("pointerup", endDrag);
+        card.addEventListener("pointercancel", endDrag);
+
+        moodBoard.appendChild(card);
+      });
+    };
+
+    const setDrawerOpen = (open) => {
+      if (!moodPickerDrawer || !moodAddToggle) return;
+      moodAddToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        moodPickerDrawer.hidden = false;
+        void moodPickerDrawer.offsetWidth;
+        moodPickerDrawer.classList.add("is-open");
+      } else {
+        moodPickerDrawer.classList.remove("is-open");
+        if (reducedMotionQuery.matches) {
+          moodPickerDrawer.hidden = true;
+        } else {
+          window.setTimeout(() => {
+            if (moodAddToggle.getAttribute("aria-expanded") === "false") {
+              moodPickerDrawer.hidden = true;
+            }
+          }, 420);
+        }
+      }
+    };
+
+    if (moodAddToggle && moodPickerDrawer) {
+      moodAddToggle.addEventListener("click", () => {
+        const isOpen = moodAddToggle.getAttribute("aria-expanded") === "true";
+        setDrawerOpen(!isOpen);
+      });
+    }
+
+    if (moodDrawerClose) {
+      moodDrawerClose.addEventListener("click", () => {
+        setDrawerOpen(false);
+        if (moodAddToggle) moodAddToggle.focus();
+      });
+    }
+
+    moodBoard &&
+      document.querySelectorAll(".mood-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const img = btn.dataset.addImg;
+          const cap = btn.dataset.addCap;
+          const rot = ((nextId % 5) - 2) * 2.2;
+          boardItems.push({ id: `mi-${nextId++}`, type: "photo", img, cap, rot, dx: 0, dy: 0 });
+          renderBoard();
+          setDrawerOpen(false);
+          announceMood(`Added ${cap} to moodboard.`);
+        });
+      });
+
+    if (moodNoteForm && moodNoteInput) {
+      moodNoteForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = moodNoteInput.value.trim();
+        if (!text) {
+          moodNoteInput.focus();
+          return;
+        }
+        const rot = ((nextId % 5) - 2) * 2.0;
+        boardItems.push({ id: `mi-${nextId++}`, type: "note", text, rot, dx: 0, dy: 0 });
+        moodNoteInput.value = "";
+        renderBoard();
+        setDrawerOpen(false);
+        announceMood("Pinned note to moodboard.");
+      });
+    }
+
+    if (moodResetBtn) {
+      moodResetBtn.addEventListener("click", () => {
+        boardItems = INITIAL_ITEMS.map((item) => ({ ...item, dx: 0, dy: 0 }));
+        renderBoard();
+        announceMood("Moodboard reset to default layout.");
+      });
+    }
+
+    renderBoard();
+  }
+})();

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IRAA Bridal | Explore the Traditions</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%236c151c'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='%23fffdf8' font-family='Georgia,serif'>I</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/bridal.css">
+</head>
+<body class="bridal-body">
+  <a class="bridal-skip-link" href="#traditions">Skip to content</a>
+
+  <!-- Fixed desktop paper backdrop layer (scrolls normally on mobile) -->
+  <div class="bridal-backdrop" aria-hidden="true"></div>
+
+  <header class="bridal-header">
+    <div class="bridal-header-inner">
+      <a class="bridal-home-link" href="index.html" aria-label="Back to IRAA home">
+        <svg class="bridal-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+          <path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/>
+        </svg>
+        <span>Home</span>
+      </a>
+
+      <a class="bridal-brand" href="index.html" aria-label="IRAA home">
+        <img class="bridal-logo" src="assets/logo.webp" width="2720" height="1530" alt="IRAA" decoding="async">
+      </a>
+
+      <button
+        class="bridal-motion-toggle"
+        type="button"
+        id="pause-animations-btn"
+        aria-pressed="false"
+      >
+        <svg class="bridal-icon icon-pause" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+          <path d="M104 48v160a8 8 0 0 1-16 0V48a8 8 0 0 1 16 0m64-8a8 8 0 0 0-8 8v160a8 8 0 0 0 16 0V48a8 8 0 0 0-8-8"/>
+        </svg>
+        <svg class="bridal-icon icon-play" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+          <path d="M232.4 114.49 88.32 26.35a16 16 0 0 0-16.2-.3A15.86 15.86 0 0 0 64 39.87v176.26A15.94 15.94 0 0 0 80 232a16.07 16.07 0 0 0 8.36-2.35l144.04-88.14a15.81 15.81 0 0 0 0-27Z"/>
+        </svg>
+        <span class="bridal-motion-label">Pause animations</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="bridal-main" id="traditions">
+    <!-- Phase 1: Explore the Traditions — book-style page-turn slider -->
+    <section
+      class="traditions-section"
+      id="bridesBookSection"
+      aria-labelledby="traditions-heading"
+    >
+      <!-- Ambient drifting rose petals (original CSS shapes, transform-only, paused off-screen) -->
+      <div class="petals-layer" data-ambient-layer aria-hidden="true">
+        <span class="petal petal-a p1"></span>
+        <span class="petal petal-b p2"></span>
+        <span class="petal petal-c p3"></span>
+        <span class="petal petal-d p4"></span>
+        <span class="petal petal-e p5"></span>
+        <span class="petal petal-a p6"></span>
+        <span class="petal petal-b p7"></span>
+        <span class="petal petal-c p8"></span>
+      </div>
+
+      <div class="traditions-header">
+        <p class="traditions-eyebrow">IRAA Bridal Lookbook</p>
+        <h1 class="traditions-title" id="traditions-heading">Explore the Traditions</h1>
+        <p class="traditions-subtitle">
+          Turn through regional bridal silhouettes, heirloom weaves, and craft stories.
+        </p>
+      </div>
+
+      <div class="book-stage" id="bookStage" role="region" aria-roledescription="carousel" aria-label="Bridal traditions lookbook">
+        <!-- Open book spread -->
+        <div class="book-open-wrap">
+          <button
+            class="book-arrow book-arrow-prev"
+            type="button"
+            id="bookPrev"
+            aria-label="Previous tradition"
+            aria-controls="bookOpen"
+          >
+            <svg class="bridal-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path d="M165.66 202.34a8 8 0 0 1-11.32 11.32l-80-80a8 8 0 0 1 0-11.32l80-80a8 8 0 0 1 11.32 11.32L91.31 128Z"/>
+            </svg>
+          </button>
+
+          <div class="book-open" id="bookOpen" tabindex="0">
+            <div class="book-page book-page-left" id="pageLeft">
+              <div class="book-photo-frame" id="bookMainPhoto">
+                <div class="bridal-missing" role="img" aria-label="Missing image: tradition-bengali.webp">
+                  <span>tradition-bengali.webp</span>
+                </div>
+              </div>
+              <span class="book-page-num" id="bookPageNum">01 / 04</span>
+            </div>
+
+            <div class="book-spine-shadow" aria-hidden="true"></div>
+
+            <div class="book-page book-page-right" id="pageRight">
+              <p class="book-chapter" id="bookChapter">Chapter I</p>
+              <h2 class="book-tradition-title" id="bookTitle">Bengali Bride</h2>
+              <p class="book-tradition-copy" id="bookCopy">
+                Handcrafted gold chokers, layered sitahaars, and scalloped bangles paired with crimson silk and heirloom motifs.
+              </p>
+
+              <div class="book-polaroids" id="bookPolaroids">
+                <figure class="book-polaroid book-polaroid-a">
+                  <div class="book-polaroid-img">
+                    <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: tradition-bengali-detail-1.webp">
+                      <span>tradition-bengali-detail-1.webp</span>
+                    </div>
+                  </div>
+                  <figcaption class="book-polaroid-caption" id="polaroidCapA">Layered gold</figcaption>
+                </figure>
+
+                <figure class="book-polaroid book-polaroid-b">
+                  <div class="book-polaroid-img">
+                    <div class="bridal-missing bridal-missing-sm" role="img" aria-label="Missing image: tradition-bengali-detail-2.webp">
+                      <span>tradition-bengali-detail-2.webp</span>
+                    </div>
+                  </div>
+                  <figcaption class="book-polaroid-caption" id="polaroidCapB">Bridal bangles</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Turning sheet overlay animated on page turn -->
+            <div class="book-turn-sheet" id="bookTurnSheet" aria-hidden="true"></div>
+          </div>
+
+          <button
+            class="book-arrow book-arrow-next"
+            type="button"
+            id="bookNext"
+            aria-label="Next tradition"
+            aria-controls="bookOpen"
+          >
+            <svg class="bridal-icon" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path d="M181.66 133.66l-80 80a8 8 0 0 1-11.32-11.32L164.69 128 90.34 53.66a8 8 0 0 1 11.32-11.32l80 80a8 8 0 0 1 0 11.32Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Stepped closed book spines on right (horizontal row below book on 390px) -->
+        <aside class="book-shelf" id="bookShelf" aria-label="Jump to a tradition"></aside>
+      </div>
+
+      <span class="sr-only" id="bookLive" aria-live="polite"></span>
+    </section>
+
+    <!-- Phase 2: Save Your Date — static envelope graphic + 3D card flip (1150ms) + live countdown -->
+    <section
+      class="save-date-section"
+      id="saveDateSection"
+      aria-labelledby="save-date-heading"
+    >
+      <div class="petals-layer" data-ambient-layer aria-hidden="true">
+        <span class="petal petal-a sd-p1"></span>
+        <span class="petal petal-c sd-p2"></span>
+        <span class="petal petal-d sd-p3"></span>
+      </div>
+
+      <div class="std-header">
+        <p class="traditions-eyebrow">IRAA Bridal Keepsake</p>
+        <h2 class="std-title" id="save-date-heading">Save Your Date</h2>
+        <p class="std-subtitle">
+          Preview your wedding countdown card. <strong>Demo only</strong> — nothing you enter is sent or stored.
+        </p>
+      </div>
+
+      <div class="std-layout">
+        <!-- Alternating tilted photo strips (paused off-screen & via Pause animations) -->
+        <div class="std-strips" id="stdStrips" data-ambient-layer aria-hidden="true">
+          <div class="std-strip at-front" id="stripA">
+            <div class="bridal-missing bridal-missing-sm"><span>save-date-strip-1.webp</span></div>
+          </div>
+          <div class="std-strip at-back" id="stripB">
+            <div class="bridal-missing bridal-missing-sm"><span>save-date-strip-2.webp</span></div>
+          </div>
+        </div>
+
+        <!-- 3D Flip Container (perspective: 2400px, rotateY 180deg, 1150ms) -->
+        <div class="std-flip" id="stdFlip">
+          <div class="std-flip-inner" id="stdFlipInner">
+            <!-- Front face: Static tilted envelope graphic with date + optional names form -->
+            <div class="std-face std-face-front" id="stdFaceFront">
+              <div class="std-env-tilt">
+                <div class="std-env-graphic" aria-hidden="true">
+                  <span class="std-env-flap-line"></span>
+                  <span class="std-env-fold-left"></span>
+                  <span class="std-env-fold-right"></span>
+                </div>
+
+                <form class="std-card std-form" id="stdForm" novalidate>
+                  <p class="std-card-eyebrow">Our Wedding Day</p>
+                  <p class="std-demo-badge">Demo — local preview only</p>
+
+                  <div class="std-field">
+                    <label class="std-label" for="stdDateInput">Wedding date</label>
+                    <input
+                      class="std-input std-date-input"
+                      id="stdDateInput"
+                      type="date"
+                      required
+                    >
+                  </div>
+
+                  <div class="std-field">
+                    <label class="std-label" for="stdNamesInput">Couple names <span class="std-optional">(optional)</span></label>
+                    <input
+                      class="std-input"
+                      id="stdNamesInput"
+                      type="text"
+                      maxlength="60"
+                      placeholder="e.g. Ananya &amp; Rohan"
+                    >
+                  </div>
+
+                  <p class="std-error" id="stdError" role="alert" hidden></p>
+
+                  <button class="std-btn-seal" id="stdSealBtn" type="submit">
+                    <span>Seal Our Date</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Back face: Sealed keepsake card with wax seal stamp + live countdown -->
+            <div class="std-face std-face-back" id="stdFaceBack" aria-hidden="true">
+              <div class="std-card std-sealed-card">
+                <div class="std-wax-seal" id="stdSeal" aria-hidden="true">
+                  <span>IRAA</span>
+                </div>
+
+                <p class="std-card-eyebrow std-reveal">Save the Date</p>
+                <h3 class="std-names std-reveal" id="stdDisplayNames">Your Celebration</h3>
+                <p class="std-date-formatted std-reveal" id="stdDisplayDate"></p>
+                <div class="std-divider std-reveal" aria-hidden="true"></div>
+
+                <div class="std-countdown std-reveal" role="timer" aria-live="off" aria-label="Wedding countdown">
+                  <div class="std-count-card">
+                    <span class="std-count-val" id="cdDays">00</span>
+                    <span class="std-count-lbl">Days</span>
+                  </div>
+                  <div class="std-count-card">
+                    <span class="std-count-val" id="cdHours">00</span>
+                    <span class="std-count-lbl">Hours</span>
+                  </div>
+                  <div class="std-count-card">
+                    <span class="std-count-val" id="cdMins">00</span>
+                    <span class="std-count-lbl">Minutes</span>
+                  </div>
+                  <div class="std-count-card">
+                    <span class="std-count-val" id="cdSecs">00</span>
+                    <span class="std-count-lbl">Seconds</span>
+                  </div>
+                </div>
+
+                <p class="std-demo-note std-reveal">Demo preview only — nothing is saved or sent.</p>
+
+                <button class="std-btn-edit std-reveal" id="stdEditBtn" type="button">
+                  Change Date
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <span class="sr-only" id="stdLive" aria-live="polite"></span>
+    </section>
+
+    <!-- Phase 3: Wedding Moodboard — journal paper, pinned photos, add, drag + button nudge, reset -->
+    <section
+      class="moodboard-section"
+      id="mb-moodboardSection"
+      aria-labelledby="moodboard-heading"
+    >
+      <div class="mood-header">
+        <p class="traditions-eyebrow">IRAA Inspiration Desk</p>
+        <h2 class="mood-title" id="moodboard-heading">Wedding Moodboard</h2>
+        <p class="mood-subtitle">
+          Pin colours, silhouettes, and notes together. Drag cards or use the move buttons.
+          <strong>Demo only</strong> — changes stay in this session only.
+        </p>
+
+        <div class="mood-toolbar">
+          <button
+            class="mood-cta mood-cta-primary"
+            type="button"
+            id="moodAddToggle"
+            aria-expanded="false"
+            aria-controls="moodPickerDrawer"
+          >
+            Add Inspiration
+          </button>
+          <button class="mood-cta mood-cta-secondary" type="button" id="moodResetBtn">
+            Reset Board
+          </button>
+        </div>
+
+        <!-- Accessible picker drawer -->
+        <div class="mood-drawer" id="moodPickerDrawer" role="region" aria-label="Add item to moodboard" hidden>
+          <div class="mood-drawer-head">
+            <h3 class="mood-drawer-title">Add to your board</h3>
+            <button class="mood-drawer-close" type="button" id="moodDrawerClose" aria-label="Close picker">Close</button>
+          </div>
+          <div class="mood-drawer-presets">
+            <button class="mood-preset-btn" type="button" data-add-img="mood-temple.webp" data-add-cap="Antique temple gold">
+              + Antique temple gold
+            </button>
+            <button class="mood-preset-btn" type="button" data-add-img="mood-pearl.webp" data-add-cap="Pearl-edged veil">
+              + Pearl-edged veil
+            </button>
+            <button class="mood-preset-btn" type="button" data-add-img="mood-emerald.webp" data-add-cap="Emerald accents">
+              + Emerald accents
+            </button>
+          </div>
+          <form class="mood-note-form" id="moodNoteForm" novalidate>
+            <label class="sr-only" for="moodNoteInput">Write a short moodboard note</label>
+            <input
+              class="std-input mood-note-input"
+              id="moodNoteInput"
+              type="text"
+              maxlength="48"
+              placeholder="Write a quick note (e.g. Marigold mandap)…"
+            >
+            <button class="mood-cta mood-cta-primary" type="submit">Pin Note</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mood-stage" id="moodStage" data-ambient-layer>
+        <div class="mood-journal-book" aria-hidden="true"></div>
+        <div class="mood-board" id="moodBoard" aria-label="Pinned wedding moodboard items"></div>
+      </div>
+
+      <span class="sr-only" id="moodLive" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <footer class="bridal-footer">
+    <p class="bridal-footer-note">IRAA Bridal is a demo project.</p>
+  </footer>
+
+  <script src="js/bridal.js" defer></script>
+</body>
+</html>

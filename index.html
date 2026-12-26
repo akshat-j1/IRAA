@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IRAA | Gold and diamond jewellery</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/header.css">
@@ -20,22 +23,18 @@
   <link rel="stylesheet" href="styles/footer.css">
   <link rel="stylesheet" href="styles/motion.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="site-header">
     <div class="header-main">
       <div class="header-inner">
-        <button
-          class="icon-btn menu-toggle"
-          type="button"
-          id="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-controls="mobile-drawer"
-          aria-expanded="false"
-        >
+        <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-label="Open navigation menu"
+          aria-controls="mobile-drawer" aria-expanded="false">
           <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M222 128a6 6 0 0 1-6 6H40a6 6 0 0 1 0-12h176a6 6 0 0 1 6 6M40 70h176a6 6 0 0 0 0-12H40a6 6 0 0 0 0 12m176 116H40a6 6 0 0 0 0 12h176a6 6 0 0 0 0-12"/>
+            <path
+              d="M222 128a6 6 0 0 1-6 6H40a6 6 0 0 1 0-12h176a6 6 0 0 1 6 6M40 70h176a6 6 0 0 0 0-12H40a6 6 0 0 0 0 12m176 116H40a6 6 0 0 0 0 12h176a6 6 0 0 0 0-12" />
           </svg>
         </button>
 
@@ -47,38 +46,25 @@
           <label class="sr-only" for="header-search-input">Search jewellery</label>
           <span class="search-leading-icon" aria-hidden="true">
             <svg class="icon icon-ph" viewBox="0 0 256 256" focusable="false">
-              <path d="m228.24 219.76l-51.38-51.38a86.15 86.15 0 1 0-8.48 8.48l51.38 51.38a6 6 0 0 0 8.48-8.48M38 112a74 74 0 1 1 74 74a74.09 74.09 0 0 1-74-74"/>
+              <path
+                d="m228.24 219.76l-51.38-51.38a86.15 86.15 0 1 0-8.48 8.48l51.38 51.38a6 6 0 0 0 8.48-8.48M38 112a74 74 0 1 1 74 74a74.09 74.09 0 0 1-74-74" />
             </svg>
           </span>
-          <input
-            class="search-input"
-            id="header-search-input"
-            name="q"
-            type="search"
-            placeholder="Search for gold jewellery, diamond rings &amp; more"
-            autocomplete="off"
-          >
+          <input class="search-input" id="header-search-input" name="q" type="search"
+            placeholder="Search for gold jewellery, diamond rings &amp; more" autocomplete="off">
           <div class="search-actions">
-            <button
-              class="search-action-btn"
-              type="button"
-              id="search-camera-btn"
-              aria-label="Search by image"
-              title="Search by image"
-            >
+            <button class="search-action-btn" type="button" id="search-camera-btn" aria-label="Search by image"
+              title="Search by image">
               <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-                <path d="M208 58h-28.79L165 36.67a6 6 0 0 0-5-2.67H96a6 6 0 0 0-5 2.67L76.78 58H48a22 22 0 0 0-22 22v112a22 22 0 0 0 22 22h160a22 22 0 0 0 22-22V80a22 22 0 0 0-22-22m10 134a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10h32a6 6 0 0 0 5-2.67L99.21 46h57.57L171 67.33a6 6 0 0 0 5 2.67h32a10 10 0 0 1 10 10ZM128 90a42 42 0 1 0 42 42a42 42 0 0 0-42-42m0 72a30 30 0 1 1 30-30a30 30 0 0 1-30 30"/>
+                <path
+                  d="M208 58h-28.79L165 36.67a6 6 0 0 0-5-2.67H96a6 6 0 0 0-5 2.67L76.78 58H48a22 22 0 0 0-22 22v112a22 22 0 0 0 22 22h160a22 22 0 0 0 22-22V80a22 22 0 0 0-22-22m10 134a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V80a10 10 0 0 1 10-10h32a6 6 0 0 0 5-2.67L99.21 46h57.57L171 67.33a6 6 0 0 0 5 2.67h32a10 10 0 0 1 10 10ZM128 90a42 42 0 1 0 42 42a42 42 0 0 0-42-42m0 72a30 30 0 1 1 30-30a30 30 0 0 1-30 30" />
               </svg>
             </button>
-            <button
-              class="search-action-btn"
-              type="button"
-              id="search-mic-btn"
-              aria-label="Search by voice"
-              title="Search by voice"
-            >
+            <button class="search-action-btn" type="button" id="search-mic-btn" aria-label="Search by voice"
+              title="Search by voice">
               <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-                <path d="M128 174a46.06 46.06 0 0 0 46-46V64a46 46 0 0 0-92 0v64a46.06 46.06 0 0 0 46 46M94 64a34 34 0 0 1 68 0v64a34 34 0 0 1-68 0Zm40 141.75V240a6 6 0 0 1-12 0v-34.25A78.09 78.09 0 0 1 50 128a6 6 0 0 1 12 0a66 66 0 0 0 132 0a6 6 0 0 1 12 0a78.09 78.09 0 0 1-72 77.75"/>
+                <path
+                  d="M128 174a46.06 46.06 0 0 0 46-46V64a46 46 0 0 0-92 0v64a46.06 46.06 0 0 0 46 46M94 64a34 34 0 0 1 68 0v64a34 34 0 0 1-68 0Zm40 141.75V240a6 6 0 0 1-12 0v-34.25A78.09 78.09 0 0 1 50 128a6 6 0 0 1 12 0a66 66 0 0 0 132 0a6 6 0 0 1 12 0a78.09 78.09 0 0 1-72 77.75" />
               </svg>
             </button>
           </div>
@@ -88,27 +74,33 @@
         <nav class="header-actions" aria-label="Store utilities">
           <a class="icon-btn header-action-desktop" href="#diamonds" aria-label="Diamonds" title="Diamonds">
             <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z"/>
+              <path
+                d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z" />
             </svg>
           </a>
           <a class="icon-btn header-action-desktop" href="#stores" aria-label="Stores" title="Stores">
             <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M26.22 94.41A6 6 0 0 0 26 96v16a38 38 0 0 0 16 31v73a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-73a38 38 0 0 0 16-31V96a6 6 0 0 0-.23-1.64l-14.34-50.21A14.07 14.07 0 0 0 202 34H54a14.07 14.07 0 0 0-13.43 10.15Zm25.89-47A2 2 0 0 1 54 46h148a2 2 0 0 1 1.92 1.45L216.05 90H40ZM102 102h52v10a26 26 0 0 1-52 0Zm-64 0h52v10a26 26 0 0 1-38.18 23a6 6 0 0 0-1.65-1A26 26 0 0 1 38 112Zm164 108H54v-61.34a38 38 0 0 0 42-16.21a37.95 37.95 0 0 0 64 0a38 38 0 0 0 42 16.21Zm3.83-76a6 6 0 0 0-1.65 1A26 26 0 0 1 166 112v-10h52v10a26 26 0 0 1-12.17 22"/>
+              <path
+                d="M26.22 94.41A6 6 0 0 0 26 96v16a38 38 0 0 0 16 31v73a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-73a38 38 0 0 0 16-31V96a6 6 0 0 0-.23-1.64l-14.34-50.21A14.07 14.07 0 0 0 202 34H54a14.07 14.07 0 0 0-13.43 10.15Zm25.89-47A2 2 0 0 1 54 46h148a2 2 0 0 1 1.92 1.45L216.05 90H40ZM102 102h52v10a26 26 0 0 1-52 0Zm-64 0h52v10a26 26 0 0 1-38.18 23a6 6 0 0 0-1.65-1A26 26 0 0 1 38 112Zm164 108H54v-61.34a38 38 0 0 0 42-16.21a37.95 37.95 0 0 0 64 0a38 38 0 0 0 42 16.21Zm3.83-76a6 6 0 0 0-1.65 1A26 26 0 0 1 166 112v-10h52v10a26 26 0 0 1-12.17 22" />
             </svg>
           </a>
           <a class="icon-btn header-action-desktop" href="#wishlist" aria-label="Wishlist" title="Wishlist">
             <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M178 42c-21 0-39.26 9.47-50 25.34C117.26 51.47 99 42 78 42a60.07 60.07 0 0 0-60 60c0 29.2 18.2 59.59 54.1 90.31a334.7 334.7 0 0 0 53.06 37a6 6 0 0 0 5.68 0a334.7 334.7 0 0 0 53.06-37C219.8 161.59 238 131.2 238 102a60.07 60.07 0 0 0-60-60m-50 175.11c-16.41-9.47-98-59.39-98-115.11a48.05 48.05 0 0 1 48-48c20.28 0 37.31 10.83 44.45 28.27a6 6 0 0 0 11.1 0C140.69 64.83 157.72 54 178 54a48.05 48.05 0 0 1 48 48c0 55.72-81.59 105.64-98 115.11"/>
+              <path
+                d="M178 42c-21 0-39.26 9.47-50 25.34C117.26 51.47 99 42 78 42a60.07 60.07 0 0 0-60 60c0 29.2 18.2 59.59 54.1 90.31a334.7 334.7 0 0 0 53.06 37a6 6 0 0 0 5.68 0a334.7 334.7 0 0 0 53.06-37C219.8 161.59 238 131.2 238 102a60.07 60.07 0 0 0-60-60m-50 175.11c-16.41-9.47-98-59.39-98-115.11a48.05 48.05 0 0 1 48-48c20.28 0 37.31 10.83 44.45 28.27a6 6 0 0 0 11.1 0C140.69 64.83 157.72 54 178 54a48.05 48.05 0 0 1 48 48c0 55.72-81.59 105.64-98 115.11" />
             </svg>
           </a>
           <a class="icon-btn header-action-desktop" href="#account" aria-label="Account" title="Account">
             <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M229.19 213c-15.81-27.32-40.63-46.49-69.47-54.62a70 70 0 1 0-63.44 0C67.44 166.5 42.62 185.67 26.81 213a6 6 0 1 0 10.38 6c19.21-33.19 53.15-53 90.81-53s71.6 19.81 90.81 53a6 6 0 1 0 10.38-6M70 96a58 58 0 1 1 58 58a58.07 58.07 0 0 1-58-58"/>
+              <path
+                d="M229.19 213c-15.81-27.32-40.63-46.49-69.47-54.62a70 70 0 1 0-63.44 0C67.44 166.5 42.62 185.67 26.81 213a6 6 0 1 0 10.38 6c19.21-33.19 53.15-53 90.81-53s71.6 19.81 90.81 53a6 6 0 1 0 10.38-6M70 96a58 58 0 1 1 58 58a58.07 58.07 0 0 1-58-58" />
             </svg>
           </a>
-          <a class="icon-btn bag-btn" href="#bag" aria-label="Shopping bag, 0 items" title="Shopping bag" id="header-bag-link">
+          <a class="icon-btn bag-btn" href="#bag" aria-label="Shopping bag, 0 items" title="Shopping bag"
+            id="header-bag-link">
             <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M216 42H40a14 14 0 0 0-14 14v144a14 14 0 0 0 14 14h176a14 14 0 0 0 14-14V56a14 14 0 0 0-14-14m2 158a2 2 0 0 1-2 2H40a2 2 0 0 1-2-2V56a2 2 0 0 1 2-2h176a2 2 0 0 1 2 2ZM174 88a46 46 0 0 1-92 0a6 6 0 0 1 12 0a34 34 0 0 0 68 0a6 6 0 0 1 12 0"/>
+              <path
+                d="M216 42H40a14 14 0 0 0-14 14v144a14 14 0 0 0 14 14h176a14 14 0 0 0 14-14V56a14 14 0 0 0-14-14m2 158a2 2 0 0 1-2 2H40a2 2 0 0 1-2-2V56a2 2 0 0 1 2-2h176a2 2 0 0 1 2 2ZM174 88a46 46 0 0 1-92 0a6 6 0 0 1 12 0a34 34 0 0 0 68 0a6 6 0 0 1 12 0" />
             </svg>
             <span class="bag-count" id="bag-count" aria-hidden="true">0</span>
           </a>
@@ -119,67 +111,89 @@
     <div class="header-nav-collapse" id="header-nav-collapse">
       <nav class="header-nav" aria-label="Jewellery categories">
         <ul class="header-nav-list">
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="all-jewellery">
-            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M52 56c0 54 34 98 76 98s76-44 76-98"/><path d="M128 154v20"/><path d="M128 174l-18 22 18 24 18-24z"/>
-            </svg>
-            <span>All Jewellery</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="gold">
-            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M44 176l28-64h112l28 64z"/><path d="M72 112l16-32h80l16 32"/><path d="M128 48v16M88 60l8 12M168 60l-8 12"/>
-            </svg>
-            <span>Gold</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="diamond">
-            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z"/>
-            </svg>
-            <span>Diamond</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="earrings">
-            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <circle cx="84" cy="64" r="16"/><path d="M84 80v28m0 0l-22 36 22 34 22-34z"/>
-              <circle cx="172" cy="64" r="16"/><path d="M172 80v28m0 0l-22 36 22 34 22-34z"/>
-            </svg>
-            <span>Earrings</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="daily-wear">
-            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M122 40V16a6 6 0 0 1 12 0v24a6 6 0 0 1-12 0m68 88a62 62 0 1 1-62-62a62.07 62.07 0 0 1 62 62m-12 0a50 50 0 1 0-50 50a50.06 50.06 0 0 0 50-50M59.76 68.24a6 6 0 1 0 8.48-8.48l-16-16a6 6 0 0 0-8.48 8.48Zm0 119.52l-16 16a6 6 0 1 0 8.48 8.48l16-16a6 6 0 1 0-8.48-8.48M192 70a6 6 0 0 0 4.24-1.76l16-16a6 6 0 0 0-8.48-8.48l-16 16A6 6 0 0 0 192 70m4.24 117.76a6 6 0 0 0-8.48 8.48l16 16a6 6 0 0 0 8.48-8.48ZM46 128a6 6 0 0 0-6-6H16a6 6 0 0 0 0 12h24a6 6 0 0 0 6-6m82 82a6 6 0 0 0-6 6v24a6 6 0 0 0 12 0v-24a6 6 0 0 0-6-6m112-88h-24a6 6 0 0 0 0 12h24a6 6 0 0 0 0-12"/>
-            </svg>
-            <span>Daily Wear</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="gemstone">
-            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="m233.92 118.14l-96.06-96.06a14 14 0 0 0-19.72 0l-96.06 96.06a14 14 0 0 0 0 19.72l96.06 96.06a14 14 0 0 0 19.72 0l96-96.06a13.94 13.94 0 0 0 0-19.72Zm-8.49 11.24l-96.05 96.06a2 2 0 0 1-2.76 0l-96.05-96.06a2 2 0 0 1 0-2.76l96.05-96.06a2 2 0 0 1 2.76 0l96.05 96.06a2 2 0 0 1 0 2.76"/>
-            </svg>
-            <span>Gemstone</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="wedding">
-            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <circle cx="96" cy="144" r="54"/><circle cx="160" cy="144" r="54"/><path d="M114 68l14-20 14 20-14 14z"/>
-            </svg>
-            <span>Wedding</span>
-          </button></li>
-          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel" data-menu-key="gifting">
-            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M216 74h-41.26a46.4 46.4 0 0 0 6-4.48a27.56 27.56 0 0 0 9.22-20A30.63 30.63 0 0 0 158.5 18a27.56 27.56 0 0 0-20 9.22A57.1 57.1 0 0 0 128 45.76a57.1 57.1 0 0 0-10.48-18.53A27.56 27.56 0 0 0 97.5 18A30.63 30.63 0 0 0 66 49.51a27.56 27.56 0 0 0 9.22 20a46 46 0 0 0 6 4.48H40A14 14 0 0 0 26 88v32a14 14 0 0 0 14 14h2v66a14 14 0 0 0 14 14h144a14 14 0 0 0 14-14v-66h2a14 14 0 0 0 14-14V88a14 14 0 0 0-14-14m-80.23-11c2.25-12.12 6.29-21.75 11.69-27.85a15.68 15.68 0 0 1 11.4-5.15h.55A18.6 18.6 0 0 1 178 49.14a15.68 15.68 0 0 1-5.18 11.4c-10.72 9.46-28.9 12.29-38.48 13.11c.25-2.89.66-6.57 1.43-10.65M83.45 35.45A18.7 18.7 0 0 1 96.59 30h.55a15.68 15.68 0 0 1 11.4 5.18c9.46 10.72 12.29 28.9 13.11 38.48c-2.89-.25-6.57-.68-10.61-1.43c-12.12-2.23-21.75-6.29-27.85-11.7A15.64 15.64 0 0 1 78 49.14a18.65 18.65 0 0 1 5.45-13.69M38 120V88a2 2 0 0 1 2-2h82v36H40a2 2 0 0 1-2-2m16 80v-66h68v68H56a2 2 0 0 1-2-2m148 0a2 2 0 0 1-2 2h-66v-68h68Zm16-80a2 2 0 0 1-2 2h-82V86h82a2 2 0 0 1 2 2Z"/>
-            </svg>
-            <span>Gifting</span>
-          </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="all-jewellery">
+              <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path d="M52 56c0 54 34 98 76 98s76-44 76-98" />
+                <path d="M128 154v20" />
+                <path d="M128 174l-18 22 18 24 18-24z" />
+              </svg>
+              <span>All Jewellery</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="gold">
+              <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path d="M44 176l28-64h112l28 64z" />
+                <path d="M72 112l16-32h80l16 32" />
+                <path d="M128 48v16M88 60l8 12M168 60l-8 12" />
+              </svg>
+              <span>Gold</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="diamond">
+              <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path
+                  d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z" />
+              </svg>
+              <span>Diamond</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="earrings">
+              <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <circle cx="84" cy="64" r="16" />
+                <path d="M84 80v28m0 0l-22 36 22 34 22-34z" />
+                <circle cx="172" cy="64" r="16" />
+                <path d="M172 80v28m0 0l-22 36 22 34 22-34z" />
+              </svg>
+              <span>Earrings</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="daily-wear">
+              <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path
+                  d="M122 40V16a6 6 0 0 1 12 0v24a6 6 0 0 1-12 0m68 88a62 62 0 1 1-62-62a62.07 62.07 0 0 1 62 62m-12 0a50 50 0 1 0-50 50a50.06 50.06 0 0 0 50-50M59.76 68.24a6 6 0 1 0 8.48-8.48l-16-16a6 6 0 0 0-8.48 8.48Zm0 119.52l-16 16a6 6 0 1 0 8.48 8.48l16-16a6 6 0 1 0-8.48-8.48M192 70a6 6 0 0 0 4.24-1.76l16-16a6 6 0 0 0-8.48-8.48l-16 16A6 6 0 0 0 192 70m4.24 117.76a6 6 0 0 0-8.48 8.48l16 16a6 6 0 0 0 8.48-8.48ZM46 128a6 6 0 0 0-6-6H16a6 6 0 0 0 0 12h24a6 6 0 0 0 6-6m82 82a6 6 0 0 0-6 6v24a6 6 0 0 0 12 0v-24a6 6 0 0 0-6-6m112-88h-24a6 6 0 0 0 0 12h24a6 6 0 0 0 0-12" />
+              </svg>
+              <span>Daily Wear</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="gemstone">
+              <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path
+                  d="m233.92 118.14l-96.06-96.06a14 14 0 0 0-19.72 0l-96.06 96.06a14 14 0 0 0 0 19.72l96.06 96.06a14 14 0 0 0 19.72 0l96-96.06a13.94 13.94 0 0 0 0-19.72Zm-8.49 11.24l-96.05 96.06a2 2 0 0 1-2.76 0l-96.05-96.06a2 2 0 0 1 0-2.76l96.05-96.06a2 2 0 0 1 2.76 0l96.05 96.06a2 2 0 0 1 0 2.76" />
+              </svg>
+              <span>Gemstone</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="wedding">
+              <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <circle cx="96" cy="144" r="54" />
+                <circle cx="160" cy="144" r="54" />
+                <path d="M114 68l14-20 14 20-14 14z" />
+              </svg>
+              <span>Wedding</span>
+            </button></li>
+          <li><button class="header-nav-link" type="button" aria-expanded="false" aria-controls="mega-menu-panel"
+              data-menu-key="gifting">
+              <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path
+                  d="M216 74h-41.26a46.4 46.4 0 0 0 6-4.48a27.56 27.56 0 0 0 9.22-20A30.63 30.63 0 0 0 158.5 18a27.56 27.56 0 0 0-20 9.22A57.1 57.1 0 0 0 128 45.76a57.1 57.1 0 0 0-10.48-18.53A27.56 27.56 0 0 0 97.5 18A30.63 30.63 0 0 0 66 49.51a27.56 27.56 0 0 0 9.22 20a46 46 0 0 0 6 4.48H40A14 14 0 0 0 26 88v32a14 14 0 0 0 14 14h2v66a14 14 0 0 0 14 14h144a14 14 0 0 0 14-14v-66h2a14 14 0 0 0 14-14V88a14 14 0 0 0-14-14m-80.23-11c2.25-12.12 6.29-21.75 11.69-27.85a15.68 15.68 0 0 1 11.4-5.15h.55A18.6 18.6 0 0 1 178 49.14a15.68 15.68 0 0 1-5.18 11.4c-10.72 9.46-28.9 12.29-38.48 13.11c.25-2.89.66-6.57 1.43-10.65M83.45 35.45A18.7 18.7 0 0 1 96.59 30h.55a15.68 15.68 0 0 1 11.4 5.18c9.46 10.72 12.29 28.9 13.11 38.48c-2.89-.25-6.57-.68-10.61-1.43c-12.12-2.23-21.75-6.29-27.85-11.7A15.64 15.64 0 0 1 78 49.14a18.65 18.65 0 0 1 5.45-13.69M38 120V88a2 2 0 0 1 2-2h82v36H40a2 2 0 0 1-2-2m16 80v-66h68v68H56a2 2 0 0 1-2-2m148 0a2 2 0 0 1-2 2h-66v-68h68Zm16-80a2 2 0 0 1-2 2h-82V86h82a2 2 0 0 1 2 2Z" />
+              </svg>
+              <span>Gifting</span>
+            </button></li>
           <li><a class="header-nav-link" href="#under-50k">
-            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M241.91 137.42L142.59 38.1a13.94 13.94 0 0 0-9.9-4.1H40a6 6 0 0 0-6 6v92.69a13.94 13.94 0 0 0 4.1 9.9l99.32 99.32a14 14 0 0 0 19.8 0l84.69-84.69a14 14 0 0 0 0-19.8m-8.49 11.31l-84.69 84.69a2 2 0 0 1-2.83 0L46.59 134.1a2 2 0 0 1-.59-1.41V46h86.69a2 2 0 0 1 1.41.59l99.32 99.31a2 2 0 0 1 0 2.83M94 84a10 10 0 1 1-10-10a10 10 0 0 1 10 10"/>
-            </svg>
-            <span>Under 50K</span>
-          </a></li>
+              <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path
+                  d="M241.91 137.42L142.59 38.1a13.94 13.94 0 0 0-9.9-4.1H40a6 6 0 0 0-6 6v92.69a13.94 13.94 0 0 0 4.1 9.9l99.32 99.32a14 14 0 0 0 19.8 0l84.69-84.69a14 14 0 0 0 0-19.8m-8.49 11.31l-84.69 84.69a2 2 0 0 1-2.83 0L46.59 134.1a2 2 0 0 1-.59-1.41V46h86.69a2 2 0 0 1 1.41.59l99.32 99.31a2 2 0 0 1 0 2.83M94 84a10 10 0 1 1-10-10a10 10 0 0 1 10 10" />
+              </svg>
+              <span>Under 50K</span>
+            </a></li>
           <li><a class="header-nav-link" href="#more">
-            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-              <path d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90m10-90a10 10 0 1 1-10-10a10 10 0 0 1 10 10m-44 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10m88 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10"/>
-            </svg>
-            <span>More</span>
-          </a></li>
+              <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+                <path
+                  d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90m10-90a10 10 0 1 1-10-10a10 10 0 0 1 10 10m-44 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10m88 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10" />
+              </svg>
+              <span>More</span>
+            </a></li>
         </ul>
       </nav>
     </div>
@@ -188,111 +202,124 @@
   </header>
 
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside
-    class="mobile-drawer"
-    id="mobile-drawer"
-    aria-label="Mobile navigation menu"
-    aria-modal="true"
-    role="dialog"
-    hidden
-  >
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation menu" aria-modal="true" role="dialog"
+    hidden>
     <div class="drawer-header">
       <a class="header-logo" href="#main" aria-label="IRAA home">
         <img class="header-logo-img" src="assets/logo.webp" width="2720" height="1530" alt="IRAA" decoding="async">
       </a>
       <button class="icon-btn" type="button" id="drawer-close" aria-label="Close navigation menu">
         <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-          <path d="M204.24 195.76a6 6 0 1 1-8.48 8.48L128 136.49l-67.76 67.75a6 6 0 0 1-8.48-8.48L119.51 128L51.76 60.24a6 6 0 0 1 8.48-8.48L128 119.51l67.76-67.75a6 6 0 0 1 8.48 8.48L136.49 128Z"/>
+          <path
+            d="M204.24 195.76a6 6 0 1 1-8.48 8.48L128 136.49l-67.76 67.75a6 6 0 0 1-8.48-8.48L119.51 128L51.76 60.24a6 6 0 0 1 8.48-8.48L128 119.51l67.76-67.75a6 6 0 0 1 8.48 8.48L136.49 128Z" />
         </svg>
       </button>
     </div>
     <nav class="drawer-nav" aria-label="Categories">
       <ul class="drawer-list">
         <li><a class="drawer-link" href="#all-jewellery">
-          <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M52 56c0 54 34 98 76 98s76-44 76-98"/><path d="M128 154v20"/><path d="M128 174l-18 22 18 24 18-24z"/>
-          </svg>
-          <span>All Jewellery</span>
-        </a></li>
+            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path d="M52 56c0 54 34 98 76 98s76-44 76-98" />
+              <path d="M128 154v20" />
+              <path d="M128 174l-18 22 18 24 18-24z" />
+            </svg>
+            <span>All Jewellery</span>
+          </a></li>
         <li><a class="drawer-link" href="#gold">
-          <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M44 176l28-64h112l28 64z"/><path d="M72 112l16-32h80l16 32"/><path d="M128 48v16M88 60l8 12M168 60l-8 12"/>
-          </svg>
-          <span>Gold</span>
-        </a></li>
+            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path d="M44 176l28-64h112l28 64z" />
+              <path d="M72 112l16-32h80l16 32" />
+              <path d="M128 48v16M88 60l8 12M168 60l-8 12" />
+            </svg>
+            <span>Gold</span>
+          </a></li>
         <li><a class="drawer-link" href="#diamond">
-          <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z"/>
-          </svg>
-          <span>Diamond</span>
-        </a></li>
+            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path
+                d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z" />
+            </svg>
+            <span>Diamond</span>
+          </a></li>
         <li><a class="drawer-link" href="#earrings">
-          <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <circle cx="84" cy="64" r="16"/><path d="M84 80v28m0 0l-22 36 22 34 22-34z"/>
-            <circle cx="172" cy="64" r="16"/><path d="M172 80v28m0 0l-22 36 22 34 22-34z"/>
-          </svg>
-          <span>Earrings</span>
-        </a></li>
+            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <circle cx="84" cy="64" r="16" />
+              <path d="M84 80v28m0 0l-22 36 22 34 22-34z" />
+              <circle cx="172" cy="64" r="16" />
+              <path d="M172 80v28m0 0l-22 36 22 34 22-34z" />
+            </svg>
+            <span>Earrings</span>
+          </a></li>
         <li><a class="drawer-link" href="#daily-wear">
-          <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M122 40V16a6 6 0 0 1 12 0v24a6 6 0 0 1-12 0m68 88a62 62 0 1 1-62-62a62.07 62.07 0 0 1 62 62m-12 0a50 50 0 1 0-50 50a50.06 50.06 0 0 0 50-50M59.76 68.24a6 6 0 1 0 8.48-8.48l-16-16a6 6 0 0 0-8.48 8.48Zm0 119.52l-16 16a6 6 0 1 0 8.48 8.48l16-16a6 6 0 1 0-8.48-8.48M192 70a6 6 0 0 0 4.24-1.76l16-16a6 6 0 0 0-8.48-8.48l-16 16A6 6 0 0 0 192 70m4.24 117.76a6 6 0 0 0-8.48 8.48l16 16a6 6 0 0 0 8.48-8.48ZM46 128a6 6 0 0 0-6-6H16a6 6 0 0 0 0 12h24a6 6 0 0 0 6-6m82 82a6 6 0 0 0-6 6v24a6 6 0 0 0 12 0v-24a6 6 0 0 0-6-6m112-88h-24a6 6 0 0 0 0 12h24a6 6 0 0 0 0-12"/>
-          </svg>
-          <span>Daily Wear</span>
-        </a></li>
+            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path
+                d="M122 40V16a6 6 0 0 1 12 0v24a6 6 0 0 1-12 0m68 88a62 62 0 1 1-62-62a62.07 62.07 0 0 1 62 62m-12 0a50 50 0 1 0-50 50a50.06 50.06 0 0 0 50-50M59.76 68.24a6 6 0 1 0 8.48-8.48l-16-16a6 6 0 0 0-8.48 8.48Zm0 119.52l-16 16a6 6 0 1 0 8.48 8.48l16-16a6 6 0 1 0-8.48-8.48M192 70a6 6 0 0 0 4.24-1.76l16-16a6 6 0 0 0-8.48-8.48l-16 16A6 6 0 0 0 192 70m4.24 117.76a6 6 0 0 0-8.48 8.48l16 16a6 6 0 0 0 8.48-8.48ZM46 128a6 6 0 0 0-6-6H16a6 6 0 0 0 0 12h24a6 6 0 0 0 6-6m82 82a6 6 0 0 0-6 6v24a6 6 0 0 0 12 0v-24a6 6 0 0 0-6-6m112-88h-24a6 6 0 0 0 0 12h24a6 6 0 0 0 0-12" />
+            </svg>
+            <span>Daily Wear</span>
+          </a></li>
         <li><a class="drawer-link" href="#gemstone">
-          <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="m233.92 118.14l-96.06-96.06a14 14 0 0 0-19.72 0l-96.06 96.06a14 14 0 0 0 0 19.72l96.06 96.06a14 14 0 0 0 19.72 0l96-96.06a13.94 13.94 0 0 0 0-19.72Zm-8.49 11.24l-96.05 96.06a2 2 0 0 1-2.76 0l-96.05-96.06a2 2 0 0 1 0-2.76l96.05-96.06a2 2 0 0 1 2.76 0l96.05 96.06a2 2 0 0 1 0 2.76"/>
-          </svg>
-          <span>Gemstone</span>
-        </a></li>
+            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path
+                d="m233.92 118.14l-96.06-96.06a14 14 0 0 0-19.72 0l-96.06 96.06a14 14 0 0 0 0 19.72l96.06 96.06a14 14 0 0 0 19.72 0l96-96.06a13.94 13.94 0 0 0 0-19.72Zm-8.49 11.24l-96.05 96.06a2 2 0 0 1-2.76 0l-96.05-96.06a2 2 0 0 1 0-2.76l96.05-96.06a2 2 0 0 1 2.76 0l96.05 96.06a2 2 0 0 1 0 2.76" />
+            </svg>
+            <span>Gemstone</span>
+          </a></li>
         <li><a class="drawer-link" href="#wedding">
-          <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <circle cx="96" cy="144" r="54"/><circle cx="160" cy="144" r="54"/><path d="M114 68l14-20 14 20-14 14z"/>
-          </svg>
-          <span>Wedding</span>
-        </a></li>
+            <svg class="icon nav-icon icon-light-custom" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <circle cx="96" cy="144" r="54" />
+              <circle cx="160" cy="144" r="54" />
+              <path d="M114 68l14-20 14 20-14 14z" />
+            </svg>
+            <span>Wedding</span>
+          </a></li>
         <li><a class="drawer-link" href="#gifting">
-          <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M216 74h-41.26a46.4 46.4 0 0 0 6-4.48a27.56 27.56 0 0 0 9.22-20A30.63 30.63 0 0 0 158.5 18a27.56 27.56 0 0 0-20 9.22A57.1 57.1 0 0 0 128 45.76a57.1 57.1 0 0 0-10.48-18.53A27.56 27.56 0 0 0 97.5 18A30.63 30.63 0 0 0 66 49.51a27.56 27.56 0 0 0 9.22 20a46 46 0 0 0 6 4.48H40A14 14 0 0 0 26 88v32a14 14 0 0 0 14 14h2v66a14 14 0 0 0 14 14h144a14 14 0 0 0 14-14v-66h2a14 14 0 0 0 14-14V88a14 14 0 0 0-14-14m-80.23-11c2.25-12.12 6.29-21.75 11.69-27.85a15.68 15.68 0 0 1 11.4-5.15h.55A18.6 18.6 0 0 1 178 49.14a15.68 15.68 0 0 1-5.18 11.4c-10.72 9.46-28.9 12.29-38.48 13.11c.25-2.89.66-6.57 1.43-10.65M83.45 35.45A18.7 18.7 0 0 1 96.59 30h.55a15.68 15.68 0 0 1 11.4 5.18c9.46 10.72 12.29 28.9 13.11 38.48c-2.89-.25-6.57-.68-10.61-1.43c-12.12-2.23-21.75-6.29-27.85-11.7A15.64 15.64 0 0 1 78 49.14a18.65 18.65 0 0 1 5.45-13.69M38 120V88a2 2 0 0 1 2-2h82v36H40a2 2 0 0 1-2-2m16 80v-66h68v68H56a2 2 0 0 1-2-2m148 0a2 2 0 0 1-2 2h-66v-68h68Zm16-80a2 2 0 0 1-2 2h-82V86h82a2 2 0 0 1 2 2Z"/>
-          </svg>
-          <span>Gifting</span>
-        </a></li>
+            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path
+                d="M216 74h-41.26a46.4 46.4 0 0 0 6-4.48a27.56 27.56 0 0 0 9.22-20A30.63 30.63 0 0 0 158.5 18a27.56 27.56 0 0 0-20 9.22A57.1 57.1 0 0 0 128 45.76a57.1 57.1 0 0 0-10.48-18.53A27.56 27.56 0 0 0 97.5 18A30.63 30.63 0 0 0 66 49.51a27.56 27.56 0 0 0 9.22 20a46 46 0 0 0 6 4.48H40A14 14 0 0 0 26 88v32a14 14 0 0 0 14 14h2v66a14 14 0 0 0 14 14h144a14 14 0 0 0 14-14v-66h2a14 14 0 0 0 14-14V88a14 14 0 0 0-14-14m-80.23-11c2.25-12.12 6.29-21.75 11.69-27.85a15.68 15.68 0 0 1 11.4-5.15h.55A18.6 18.6 0 0 1 178 49.14a15.68 15.68 0 0 1-5.18 11.4c-10.72 9.46-28.9 12.29-38.48 13.11c.25-2.89.66-6.57 1.43-10.65M83.45 35.45A18.7 18.7 0 0 1 96.59 30h.55a15.68 15.68 0 0 1 11.4 5.18c9.46 10.72 12.29 28.9 13.11 38.48c-2.89-.25-6.57-.68-10.61-1.43c-12.12-2.23-21.75-6.29-27.85-11.7A15.64 15.64 0 0 1 78 49.14a18.65 18.65 0 0 1 5.45-13.69M38 120V88a2 2 0 0 1 2-2h82v36H40a2 2 0 0 1-2-2m16 80v-66h68v68H56a2 2 0 0 1-2-2m148 0a2 2 0 0 1-2 2h-66v-68h68Zm16-80a2 2 0 0 1-2 2h-82V86h82a2 2 0 0 1 2 2Z" />
+            </svg>
+            <span>Gifting</span>
+          </a></li>
         <li><a class="drawer-link" href="#under-50k">
-          <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M241.91 137.42L142.59 38.1a13.94 13.94 0 0 0-9.9-4.1H40a6 6 0 0 0-6 6v92.69a13.94 13.94 0 0 0 4.1 9.9l99.32 99.32a14 14 0 0 0 19.8 0l84.69-84.69a14 14 0 0 0 0-19.8m-8.49 11.31l-84.69 84.69a2 2 0 0 1-2.83 0L46.59 134.1a2 2 0 0 1-.59-1.41V46h86.69a2 2 0 0 1 1.41.59l99.32 99.31a2 2 0 0 1 0 2.83M94 84a10 10 0 1 1-10-10a10 10 0 0 1 10 10"/>
-          </svg>
-          <span>Under 50K</span>
-        </a></li>
+            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path
+                d="M241.91 137.42L142.59 38.1a13.94 13.94 0 0 0-9.9-4.1H40a6 6 0 0 0-6 6v92.69a13.94 13.94 0 0 0 4.1 9.9l99.32 99.32a14 14 0 0 0 19.8 0l84.69-84.69a14 14 0 0 0 0-19.8m-8.49 11.31l-84.69 84.69a2 2 0 0 1-2.83 0L46.59 134.1a2 2 0 0 1-.59-1.41V46h86.69a2 2 0 0 1 1.41.59l99.32 99.31a2 2 0 0 1 0 2.83M94 84a10 10 0 1 1-10-10a10 10 0 0 1 10 10" />
+            </svg>
+            <span>Under 50K</span>
+          </a></li>
         <li><a class="drawer-link" href="#more">
-          <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <path d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90m10-90a10 10 0 1 1-10-10a10 10 0 0 1 10 10m-44 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10m88 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10"/>
-          </svg>
-          <span>More</span>
-        </a></li>
+            <svg class="icon nav-icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+              <path
+                d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90m10-90a10 10 0 1 1-10-10a10 10 0 0 1 10 10m-44 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10m88 0a10 10 0 1 1-10-10a10 10 0 0 1 10 10" />
+            </svg>
+            <span>More</span>
+          </a></li>
       </ul>
     </nav>
     <div class="drawer-utilities">
       <a class="drawer-utility-link" href="#diamonds">
         <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-          <path d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z"/>
+          <path
+            d="m244.52 100.05l-56-64A6 6 0 0 0 184 34H72a6 6 0 0 0-4.52 2l-56 64a6 6 0 0 0 .13 8l112 120a6 6 0 0 0 8.78 0l112-120a6 6 0 0 0 .13-7.95M75.94 110l34.6 86.49L29.81 110Zm91.2 0L128 207.84L88.86 110ZM92 98l36-48l36 48Zm88.06 12h46.13l-80.73 86.49Zm46.72-12H179l-39-52h41.28ZM74.72 46H116L77 98H29.22Z" />
         </svg>
         <span>Diamonds</span>
       </a>
       <a class="drawer-utility-link" href="#stores">
         <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-          <path d="M26.22 94.41A6 6 0 0 0 26 96v16a38 38 0 0 0 16 31v73a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-73a38 38 0 0 0 16-31V96a6 6 0 0 0-.23-1.64l-14.34-50.21A14.07 14.07 0 0 0 202 34H54a14.07 14.07 0 0 0-13.43 10.15Zm25.89-47A2 2 0 0 1 54 46h148a2 2 0 0 1 1.92 1.45L216.05 90H40ZM102 102h52v10a26 26 0 0 1-52 0Zm-64 0h52v10a26 26 0 0 1-38.18 23a6 6 0 0 0-1.65-1A26 26 0 0 1 38 112Zm164 108H54v-61.34a38 38 0 0 0 42-16.21a37.95 37.95 0 0 0 64 0a38 38 0 0 0 42 16.21Zm3.83-76a6 6 0 0 0-1.65 1A26 26 0 0 1 166 112v-10h52v10a26 26 0 0 1-12.17 22"/>
+          <path
+            d="M26.22 94.41A6 6 0 0 0 26 96v16a38 38 0 0 0 16 31v73a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-73a38 38 0 0 0 16-31V96a6 6 0 0 0-.23-1.64l-14.34-50.21A14.07 14.07 0 0 0 202 34H54a14.07 14.07 0 0 0-13.43 10.15Zm25.89-47A2 2 0 0 1 54 46h148a2 2 0 0 1 1.92 1.45L216.05 90H40ZM102 102h52v10a26 26 0 0 1-52 0Zm-64 0h52v10a26 26 0 0 1-38.18 23a6 6 0 0 0-1.65-1A26 26 0 0 1 38 112Zm164 108H54v-61.34a38 38 0 0 0 42-16.21a37.95 37.95 0 0 0 64 0a38 38 0 0 0 42 16.21Zm3.83-76a6 6 0 0 0-1.65 1A26 26 0 0 1 166 112v-10h52v10a26 26 0 0 1-12.17 22" />
         </svg>
         <span>Stores</span>
       </a>
       <a class="drawer-utility-link" href="#wishlist">
         <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-          <path d="M178 42c-21 0-39.26 9.47-50 25.34C117.26 51.47 99 42 78 42a60.07 60.07 0 0 0-60 60c0 29.2 18.2 59.59 54.1 90.31a334.7 334.7 0 0 0 53.06 37a6 6 0 0 0 5.68 0a334.7 334.7 0 0 0 53.06-37C219.8 161.59 238 131.2 238 102a60.07 60.07 0 0 0-60-60m-50 175.11c-16.41-9.47-98-59.39-98-115.11a48.05 48.05 0 0 1 48-48c20.28 0 37.31 10.83 44.45 28.27a6 6 0 0 0 11.1 0C140.69 64.83 157.72 54 178 54a48.05 48.05 0 0 1 48 48c0 55.72-81.59 105.64-98 115.11"/>
+          <path
+            d="M178 42c-21 0-39.26 9.47-50 25.34C117.26 51.47 99 42 78 42a60.07 60.07 0 0 0-60 60c0 29.2 18.2 59.59 54.1 90.31a334.7 334.7 0 0 0 53.06 37a6 6 0 0 0 5.68 0a334.7 334.7 0 0 0 53.06-37C219.8 161.59 238 131.2 238 102a60.07 60.07 0 0 0-60-60m-50 175.11c-16.41-9.47-98-59.39-98-115.11a48.05 48.05 0 0 1 48-48c20.28 0 37.31 10.83 44.45 28.27a6 6 0 0 0 11.1 0C140.69 64.83 157.72 54 178 54a48.05 48.05 0 0 1 48 48c0 55.72-81.59 105.64-98 115.11" />
         </svg>
         <span>Wishlist</span>
       </a>
       <a class="drawer-utility-link" href="#account">
         <svg class="icon icon-ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-          <path d="M229.19 213c-15.81-27.32-40.63-46.49-69.47-54.62a70 70 0 1 0-63.44 0C67.44 166.5 42.62 185.67 26.81 213a6 6 0 1 0 10.38 6c19.21-33.19 53.15-53 90.81-53s71.6 19.81 90.81 53a6 6 0 1 0 10.38-6M70 96a58 58 0 1 1 58 58a58.07 58.07 0 0 1-58-58"/>
+          <path
+            d="M229.19 213c-15.81-27.32-40.63-46.49-69.47-54.62a70 70 0 1 0-63.44 0C67.44 166.5 42.62 185.67 26.81 213a6 6 0 1 0 10.38 6c19.21-33.19 53.15-53 90.81-53s71.6 19.81 90.81 53a6 6 0 1 0 10.38-6M70 96a58 58 0 1 1 58 58a58.07 58.07 0 0 1-58-58" />
         </svg>
         <span>Account</span>
       </a>
@@ -301,147 +328,49 @@
 
   <main id="main">
     <h1 class="sr-only">IRAA — Gold and diamond jewellery</h1>
-    <section
-      class="hero"
-      id="hero-carousel"
-      aria-roledescription="carousel"
-      aria-label="Featured collections"
-    >
+    <section class="hero" id="hero-carousel" aria-roledescription="carousel" aria-label="Featured collections">
       <div class="hero-viewport" id="hero-viewport">
         <div class="hero-track" id="hero-track">
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="1 of 7"
-            data-slide-index="0"
-          >
+          <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 5"
+            data-slide-index="0">
             <a class="hero-slide-link" href="#wedding">
-              <img
-                class="hero-media"
-                src="assets/hero-1.webp"
-                width="2720"
-                height="1530"
-                alt="Eternal symbols of love, etched in gold — IRAA Bridal Heritage. Explore Now."
-                loading="eager"
-                decoding="async"
-              >
+              <img class="hero-media" src="assets/hero-1.webp" width="1515" height="606"
+                alt="Eternal symbols of love, etched in gold — IRAA Bridal Heritage. Explore Now." loading="eager"
+                decoding="async">
             </a>
           </article>
 
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="2 of 7"
-            data-slide-index="1"
-          >
+          <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 5"
+            data-slide-index="1">
             <a class="hero-slide-link" href="#gold">
-              <img
-                class="hero-media"
-                src="assets/hero-2.webp"
-                width="1579"
-                height="640"
-                alt="IRAA Natural Diamonds — Explore Now."
-                loading="lazy"
-                decoding="async"
-              >
+              <img class="hero-media" src="assets/hero-2.webp" width="1520" height="608"
+                alt="IRAA Natural Diamonds — Explore Now." loading="lazy" decoding="async">
             </a>
           </article>
 
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="3 of 7"
-            data-slide-index="2"
-          >
+          <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 5"
+            data-slide-index="2">
             <a class="hero-slide-link" href="#diamond">
-              <img
-                class="hero-media"
-                src="assets/hero-3.webp"
-                width="1626"
-                height="640"
-                alt="For marriages crafted by you — IRAA Wedding Signatures. Explore Now."
-                loading="lazy"
-                decoding="async"
-              >
+              <img class="hero-media" src="assets/hero-3.webp" width="1530" height="612"
+                alt="For marriages crafted by you — IRAA Wedding Signatures. Explore Now." loading="lazy"
+                decoding="async">
             </a>
           </article>
 
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="4 of 7"
-            data-slide-index="3"
-          >
+          <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 5"
+            data-slide-index="3">
             <a class="hero-slide-link" href="#daily-wear">
-              <img
-                class="hero-media"
-                src="assets/hero-4.webp"
-                width="1582"
-                height="640"
-                alt="IRAA Stunning every Ear — Shop Now."
-                loading="lazy"
-                decoding="async"
-              >
+              <img class="hero-media" src="assets/hero-4.webp" width="1530" height="612"
+                alt="IRAA Stunning every Ear — Shop Now." loading="lazy" decoding="async">
             </a>
           </article>
 
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="5 of 7"
-            data-slide-index="4"
-          >
+          <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 5"
+            data-slide-index="4">
             <a class="hero-slide-link" href="#gemstone">
-              <img
-                class="hero-media"
-                src="assets/hero-5.webp"
-                width="1575"
-                height="640"
-                alt="IRAA presents The joy of dressing — Explore latest designs under 50k. Shop Now."
-                loading="lazy"
-                decoding="async"
-              >
-            </a>
-          </article>
-
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="6 of 7"
-            data-slide-index="5"
-          >
-            <a class="hero-slide-link" href="#earrings">
-              <img
-                class="hero-media"
-                src="assets/hero-6.webp"
-                alt="IRAA Statement Earrings — Sculpted silhouettes for evening."
-                loading="lazy"
-                decoding="async"
-              >
-            </a>
-          </article>
-
-          <article
-            class="hero-slide"
-            role="group"
-            aria-roledescription="slide"
-            aria-label="7 of 7"
-            data-slide-index="6"
-          >
-            <a class="hero-slide-link" href="#gifting">
-              <img
-                class="hero-media"
-                src="assets/hero-7.webp"
-                alt="IRAA Artisan Gifting — Keepsakes wrapped with intention."
-                loading="lazy"
-                decoding="async"
-              >
+              <img class="hero-media" src="assets/hero-5.webp" width="1525" height="610"
+                alt="IRAA presents The joy of dressing — Explore latest designs under 50k. Shop Now." loading="lazy"
+                decoding="async">
             </a>
           </article>
         </div>
@@ -449,13 +378,16 @@
 
       <div class="hero-controls">
         <div class="hero-dots" role="tablist" aria-label="Choose a slide">
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 1" aria-selected="true" data-dot-index="0"></button>
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 2" aria-selected="false" data-dot-index="1"></button>
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 3" aria-selected="false" data-dot-index="2"></button>
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 4" aria-selected="false" data-dot-index="3"></button>
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 5" aria-selected="false" data-dot-index="4"></button>
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 6" aria-selected="false" data-dot-index="5"></button>
-          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 7" aria-selected="false" data-dot-index="6"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 1" aria-selected="true"
+            data-dot-index="0"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 2" aria-selected="false"
+            data-dot-index="1"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 3" aria-selected="false"
+            data-dot-index="2"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 4" aria-selected="false"
+            data-dot-index="3"></button>
+          <button class="hero-dot" type="button" role="tab" aria-label="Go to slide 5" aria-selected="false"
+            data-dot-index="4"></button>
         </div>
       </div>
 
@@ -470,33 +402,18 @@
 
       <div class="collections-grid">
         <a class="collection-tile collection-tile-tall" href="#under-50k">
-          <img
-            class="collection-media"
-            src="assets/under-50k.webp"
-            alt="Under 50k — Rose gold and diamond pendant necklace"
-            loading="lazy"
-            decoding="async"
-          >
+          <img class="collection-media" src="assets/under-50k.webp"
+            alt="Under 50k — Rose gold and diamond pendant necklace" loading="lazy" decoding="async">
         </a>
 
         <a class="collection-tile collection-tile-wide" href="#earrings">
-          <img
-            class="collection-media"
-            src="assets/stunning-ear.webp"
-            alt="Stunning every Ear — Gold and diamond hoop earrings"
-            loading="lazy"
-            decoding="async"
-          >
+          <img class="collection-media" src="assets/stunning-ear.webp"
+            alt="Stunning every Ear — Gold and diamond hoop earrings" loading="lazy" decoding="async">
         </a>
 
         <a class="collection-tile collection-tile-wide" href="#gold-coins">
-          <img
-            class="collection-media"
-            src="assets/gold-coin.webp"
-            alt="Gold Coins — Hallmarked 22K and 24K IRAA gold coin"
-            loading="lazy"
-            decoding="async"
-          >
+          <img class="collection-media" src="assets/gold-coin.webp"
+            alt="Gold Coins — Hallmarked 22K and 24K IRAA gold coin" loading="lazy" decoding="async">
         </a>
       </div>
     </section>
@@ -510,91 +427,55 @@
       <div class="categories-grid">
         <a class="category-card" href="#earrings">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/earring.webp"
-              alt="Gold and diamond earrings"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/earring.webp" alt="Gold and diamond earrings" loading="lazy"
+              decoding="async">
           </div>
           <span class="category-label">Earrings</span>
         </a>
 
         <a class="category-card" href="#finger-rings">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/finger-ring.webp"
-              alt="Gold and diamond finger rings"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/finger-ring.webp" alt="Gold and diamond finger rings" loading="lazy"
+              decoding="async">
           </div>
           <span class="category-label">Finger Rings</span>
         </a>
 
         <a class="category-card" href="#pendants">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/pendents.webp"
-              alt="Gold and diamond pendants"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/pendents.webp" alt="Gold and diamond pendants" loading="lazy"
+              decoding="async">
           </div>
           <span class="category-label">Pendants</span>
         </a>
 
         <a class="category-card" href="#mangalsutra">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/Mangalsutra.webp"
-              alt="Traditional and modern gold mangalsutras"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/Mangalsutra.webp" alt="Traditional and modern gold mangalsutras"
+              loading="lazy" decoding="async">
           </div>
           <span class="category-label">Mangalsutra</span>
         </a>
 
         <a class="category-card" href="#bracelets">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/Bracelets.webp"
-              alt="Gold and diamond bracelets"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/Bracelets.webp" alt="Gold and diamond bracelets" loading="lazy"
+              decoding="async">
           </div>
           <span class="category-label">Bracelets</span>
         </a>
 
         <a class="category-card" href="#bangles">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/Bangles.webp"
-              alt="Crafted gold bangles"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/Bangles.webp" alt="Crafted gold bangles" loading="lazy"
+              decoding="async">
           </div>
           <span class="category-label">Bangles</span>
         </a>
 
         <a class="category-card" href="#chains">
           <div class="category-media-wrap">
-            <img
-              class="category-media"
-              src="assets/Chains.webp"
-              alt="22K gold chains"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="category-media" src="assets/Chains.webp" alt="22K gold chains" loading="lazy" decoding="async">
           </div>
           <span class="category-label">Chains</span>
         </a>
@@ -618,39 +499,24 @@
       <div class="trending-grid">
         <a class="trending-card" href="#auspicious-occasion">
           <div class="trending-media-wrap">
-            <img
-              class="trending-media"
-              src="assets/Gold%20Temple%20Pendant.webp"
-              alt="Gold temple pendant crafted for auspicious occasions"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="trending-media" src="assets/Gold%20Temple%20Pendant.webp"
+              alt="Gold temple pendant crafted for auspicious occasions" loading="lazy" decoding="async">
           </div>
           <span class="trending-label">Auspicious Occasion</span>
         </a>
 
         <a class="trending-card" href="#gifting-jewellery">
           <div class="trending-media-wrap">
-            <img
-              class="trending-media"
-              src="assets/Diamond%20Pendant%20in%20IRAA%20Gift%20Box.webp"
-              alt="Diamond pendant presented in a jewellery gift box"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="trending-media" src="assets/Diamond%20Pendant%20in%20IRAA%20Gift%20Box.webp"
+              alt="Diamond pendant presented in a jewellery gift box" loading="lazy" decoding="async">
           </div>
           <span class="trending-label">Gifting Jewellery</span>
         </a>
 
         <a class="trending-card" href="#origami-edit">
           <div class="trending-media-wrap">
-            <img
-              class="trending-media"
-              src="assets/Rose%20Gold%20Pendant%20%26%20Earrings%20Set.webp"
-              alt="Rose gold pendant and earrings set from the Origami Edit"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="trending-media" src="assets/Rose%20Gold%20Pendant%20%26%20Earrings%20Set.webp"
+              alt="Rose gold pendant and earrings set from the Origami Edit" loading="lazy" decoding="async">
           </div>
           <span class="trending-label">Origami Edit</span>
         </a>
@@ -666,45 +532,25 @@
       <div class="world-grid">
         <div class="world-col">
           <a class="world-card world-ratio-3-2" href="#wedding">
-            <img
-              class="world-media"
-              src="assets/wedding.webp"
-              alt="Wedding — Bridal gold and emerald jewellery collection"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="world-media" src="assets/wedding.webp"
+              alt="Wedding — Bridal gold and emerald jewellery collection" loading="lazy" decoding="async">
           </a>
 
           <a class="world-card world-ratio-4-3" href="#gold">
-            <img
-              class="world-media"
-              src="assets/gold.webp"
-              alt="Gold — Timeless 22K gold necklace and earrings"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="world-media" src="assets/gold.webp" alt="Gold — Timeless 22K gold necklace and earrings"
+              loading="lazy" decoding="async">
           </a>
         </div>
 
         <div class="world-col">
           <a class="world-card world-ratio-4-3" href="#diamond">
-            <img
-              class="world-media"
-              src="assets/diamond.webp"
-              alt="Diamond — Natural diamond necklace, earrings, and rings"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="world-media" src="assets/diamond.webp"
+              alt="Diamond — Natural diamond necklace, earrings, and rings" loading="lazy" decoding="async">
           </a>
 
           <a class="world-card world-ratio-3-2" href="#daily-wear">
-            <img
-              class="world-media"
-              src="assets/dailywear.webp"
-              alt="Dailywear — Lightweight gold pendant necklace and earrings"
-              loading="lazy"
-              decoding="async"
-            >
+            <img class="world-media" src="assets/dailywear.webp"
+              alt="Dailywear — Lightweight gold pendant necklace and earrings" loading="lazy" decoding="async">
           </a>
         </div>
       </div>
@@ -712,13 +558,8 @@
 
     <section class="new-arrivals" id="new-arrivals" aria-labelledby="new-arrivals-heading" data-reveal>
       <div class="new-arrivals-band">
-        <img
-          class="new-arrivals-bg"
-          src="assets/new-arrivals-bg.png"
-          alt="Gold and diamond rings on a warm stone surface"
-          loading="lazy"
-          decoding="async"
-        >
+        <img class="new-arrivals-bg" src="assets/new-bg.webp" width="1344" height="756"
+          alt="Gold and diamond rings on a warm taupe stone surface" loading="lazy" decoding="async">
         <div class="new-arrivals-scrim" aria-hidden="true"></div>
 
         <div class="new-arrivals-inner">
@@ -727,8 +568,8 @@
               <h2 class="new-arrivals-title" id="new-arrivals-heading">New Arrivals</h2>
               <span class="new-arrivals-pill">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6 4h12l4 5-10 11L2 9z"/>
-                  <path d="M2 9h20M8.5 4 6.5 9 12 20l5.5-11-2-5"/>
+                  <path d="M6 4h12l4 5-10 11L2 9z" />
+                  <path d="M2 9h20M8.5 4 6.5 9 12 20l5.5-11-2-5" />
                 </svg>
                 <span>500+ New Items</span>
               </span>
@@ -744,26 +585,18 @@
         <div class="new-arrivals-cards">
           <a class="arrival-card" href="#silver-idols">
             <div class="arrival-media-wrap">
-              <img
-                class="arrival-media"
-                src="assets/silver-idols.png"
-                alt="Silver Idols — Handcrafted silver idols on deep burgundy pedestals"
-                loading="lazy"
-                decoding="async"
-              >
+              <img class="arrival-media" src="assets/new-silver-idols.webp" width="1344" height="756"
+                alt="Handcrafted antique-finish silver idols of Lakshmi and Ganesha" loading="lazy" decoding="async">
             </div>
+            <span class="arrival-card-label">Silver Idols</span>
           </a>
 
           <a class="arrival-card" href="#station-mangalsutra">
             <div class="arrival-media-wrap">
-              <img
-                class="arrival-media"
-                src="assets/station-mangalsutra.png"
-                alt="Station Mangalsutra — Gold and diamond station mangalsutra on warm satin fabric"
-                loading="lazy"
-                decoding="async"
-              >
+              <img class="arrival-media" src="assets/new-mangalsutra.webp" width="1344" height="756"
+                alt="Gold and diamond station mangalsutra on champagne satin" loading="lazy" decoding="async">
             </div>
+            <span class="arrival-card-label">Station Mangalsutra</span>
           </a>
         </div>
       </div>
@@ -777,12 +610,18 @@
         </p>
       </div>
 
+      <div class="styling-poster-wrap">
+        <img class="styling-poster-media" src="assets/diamond-test-poster.webp" width="1344" height="756"
+          alt="Diamond specialist examining a sparkling diamond ring under warm lamp light" loading="lazy"
+          decoding="async">
+      </div>
+
       <ul class="assurance-grid">
         <li class="assurance-item">
           <span class="assurance-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M6 4h12l4 5-10 11L2 9z"/>
-              <path d="M2 9h20M8.5 4 6.5 9 12 20l5.5-11-2-5"/>
+              <path d="M6 4h12l4 5-10 11L2 9z" />
+              <path d="M2 9h20M8.5 4 6.5 9 12 20l5.5-11-2-5" />
             </svg>
           </span>
           <h3 class="assurance-label">Quality Craftsmanship</h3>
@@ -794,8 +633,8 @@
         <li class="assurance-item">
           <span class="assurance-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/>
-              <path d="m9 12 2 2 4-4"/>
+              <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z" />
+              <path d="m9 12 2 2 4-4" />
             </svg>
           </span>
           <h3 class="assurance-label">Ethically Sourced</h3>
@@ -807,8 +646,8 @@
         <li class="assurance-item">
           <span class="assurance-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <circle cx="11" cy="11" r="6.5"/>
-              <path d="m16 16 4 4M8.5 11h5M11 8.5v5"/>
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4 4M8.5 11h5M11 8.5v5" />
             </svg>
           </span>
           <h3 class="assurance-label">Transparency</h3>
@@ -822,23 +661,15 @@
     <section class="exchange" id="exchange-programme" aria-labelledby="exchange-heading" data-reveal>
       <div class="exchange-grid">
         <div class="exchange-poster-wrap">
-          <button
-            class="exchange-poster-btn"
-            type="button"
-            id="exchange-play-btn"
-            aria-label="Play Exchange Programme video preview"
-          >
-            <img
-              class="exchange-poster-media"
-              src="assets/exchange-poster.webp"
-              alt="Exchange Programme film preview showing jewellery appraisal"
-              loading="lazy"
-              decoding="async"
-            >
+          <button class="exchange-poster-btn" type="button" id="exchange-play-btn"
+            aria-label="Play Exchange Programme video preview">
+            <img class="exchange-poster-media" src="assets/panel-family.webp"
+              alt="Exchange Programme film preview showing a family admiring a gold necklace in store" loading="lazy"
+              decoding="async">
             <span class="exchange-poster-scrim" aria-hidden="true"></span>
             <span class="exchange-play-circle" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" focusable="false">
-                <path d="M9 6.5v11l9-5.5z"/>
+                <path d="M9 6.5v11l9-5.5z" />
               </svg>
             </span>
           </button>
@@ -857,7 +688,7 @@
             <li class="exchange-point">
               <span class="exchange-point-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" focusable="false">
-                  <path d="M4 12h16M14 6l6 6-6 6"/>
+                  <path d="M4 12h16M14 6l6 6-6 6" />
                 </svg>
               </span>
               <div>
@@ -869,7 +700,7 @@
             <li class="exchange-point">
               <span class="exchange-point-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" focusable="false">
-                  <path d="M12 3v18M5 8h14M7 8l-2 5h4zM17 8l-2 5h4z"/>
+                  <path d="M12 3v18M5 8h14M7 8l-2 5h4zM17 8l-2 5h4z" />
                 </svg>
               </span>
               <div>
@@ -881,8 +712,8 @@
             <li class="exchange-point">
               <span class="exchange-point-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" focusable="false">
-                  <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z"/>
-                  <path d="m9 12 2 2 4-4"/>
+                  <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6z" />
+                  <path d="m9 12 2 2 4-4" />
                 </svg>
               </span>
               <div>
@@ -894,8 +725,8 @@
             <li class="exchange-point">
               <span class="exchange-point-icon" aria-hidden="true">
                 <svg class="icon" viewBox="0 0 24 24" focusable="false">
-                  <rect x="3.5" y="6" width="17" height="12" rx="2"/>
-                  <path d="M3.5 10h17M8 14.5h4"/>
+                  <rect x="3.5" y="6" width="17" height="12" rx="2" />
+                  <path d="M3.5 10h17M8 14.5h4" />
                 </svg>
               </span>
               <div>
@@ -915,33 +746,27 @@
 
       <div class="curated-grid">
         <a class="curated-card" href="#women">
-          <img
-            class="curated-media"
-            src="assets/curated-women.webp"
-            alt="Women — Gold and diamond jewellery curated for women"
-            loading="lazy"
-            decoding="async"
-          >
+          <div class="curated-media-wrap">
+            <img class="curated-media" src="assets/gender-women.webp" width="864" height="1152"
+              alt="Gold jewellery curated for women" loading="lazy" decoding="async">
+          </div>
+          <span class="curated-card-label">Women</span>
         </a>
 
         <a class="curated-card" href="#men">
-          <img
-            class="curated-media"
-            src="assets/curated-men.webp"
-            alt="Men — Rings, chains, and bracelets curated for men"
-            loading="lazy"
-            decoding="async"
-          >
+          <div class="curated-media-wrap">
+            <img class="curated-media" src="assets/gender-men.webp" width="864" height="1152"
+              alt="Gold chain and ring curated for men" loading="lazy" decoding="async">
+          </div>
+          <span class="curated-card-label">Men</span>
         </a>
 
         <a class="curated-card" href="#kids">
-          <img
-            class="curated-media"
-            src="assets/curated-kids.webp"
-            alt="Kids — Delicate gold jewellery curated for kids"
-            loading="lazy"
-            decoding="async"
-          >
+          <div class="curated-media-wrap">
+            <img class="curated-media" src="assets/gender-kids.webp" width="864" height="1152"
+              alt="Tiny gold bangles, studs, and pendant beside a soft plush toy" loading="lazy" decoding="async">
+          </div>
+          <span class="curated-card-label">Kids</span>
         </a>
       </div>
     </section>
@@ -949,34 +774,36 @@
     <section class="feature-panels" aria-label="Gifting and gold exchange highlights" data-reveal>
       <div class="feature-panels-grid">
         <article class="feature-panel feature-panel-light" id="gift-of-choice">
-          <span class="feature-panel-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <rect x="3.5" y="9" width="17" height="11" rx="2"/>
-              <path d="M12 9v11M3.5 13h17M12 9c-1.8 0-3.5-1.2-3.5-2.6S9.7 4 11 4c1 0 1 3 1 5zm0 0c1.8 0 3.5-1.2 3.5-2.6S14.3 4 13 4c-1 0-1 3-1 5z"/>
-            </svg>
-          </span>
-          <p class="feature-panel-eyebrow">#GiftOfChoice</p>
-          <h2 class="feature-panel-title">Let them pick the piece they love</h2>
-          <p class="feature-panel-copy">
-            Placeholder copy for digital and in-store gift cards suited for weddings, milestones,
-            and thoughtful celebrations.
-          </p>
-          <a class="feature-panel-cta feature-panel-cta-dark" href="#gifting">Explore Gifting</a>
+          <div class="feature-panel-media-wrap">
+            <img class="feature-panel-media" src="assets/panel-gifting.webp" width="1344" height="756"
+              alt="Open maroon velvet gift box holding a slim gold bracelet and ribbon" loading="lazy" decoding="async">
+          </div>
+          <div class="feature-panel-body">
+            <p class="feature-panel-eyebrow">#GiftOfChoice</p>
+            <h2 class="feature-panel-title">Let them pick the piece they love</h2>
+            <p class="feature-panel-copy">
+              Placeholder copy for digital and in-store gift cards suited for weddings, milestones,
+              and thoughtful celebrations.
+            </p>
+            <a class="feature-panel-cta feature-panel-cta-dark" href="#gifting">Explore Gifting</a>
+          </div>
         </article>
 
         <article class="feature-panel feature-panel-brand" id="old-gold-exchange">
-          <span class="feature-panel-icon" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>
-            </svg>
-          </span>
-          <p class="feature-panel-eyebrow">Old Gold Exchange</p>
-          <h2 class="feature-panel-title">Turn timeless gold into something new</h2>
-          <p class="feature-panel-copy">
-            Placeholder copy describing in-store evaluation of existing gold jewellery and easy
-            upgrade options into current IRAA designs.
-          </p>
-          <a class="feature-panel-cta feature-panel-cta-light" href="#exchange-programme">Learn More</a>
+          <div class="feature-panel-media-wrap">
+            <img class="feature-panel-media" src="assets/panel-exchange.webp" width="1344" height="756"
+              alt="Hands placing old gold bangles onto a brass jeweller's weighing scale" loading="lazy"
+              decoding="async">
+          </div>
+          <div class="feature-panel-body">
+            <p class="feature-panel-eyebrow">Old Gold Exchange</p>
+            <h2 class="feature-panel-title">Turn timeless gold into something new</h2>
+            <p class="feature-panel-copy">
+              Placeholder copy describing in-store evaluation of existing gold jewellery and easy
+              upgrade options into current IRAA designs.
+            </p>
+            <a class="feature-panel-cta feature-panel-cta-light" href="#exchange-programme">Learn More</a>
+          </div>
         </article>
       </div>
     </section>
@@ -990,8 +817,8 @@
         <a class="experience-tile" href="#stores">
           <span class="experience-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z"/>
-              <circle cx="12" cy="10" r="2.5"/>
+              <path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
             </svg>
           </span>
           <span class="experience-label">Visit Our Store</span>
@@ -1000,8 +827,8 @@
         <a class="experience-tile" href="#book-appointment">
           <span class="experience-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <rect x="4" y="6" width="16" height="14" rx="2"/>
-              <path d="M8 3.5V6M16 3.5V6M4 10h16m-10.5 5 2 2 4-4"/>
+              <rect x="4" y="6" width="16" height="14" rx="2" />
+              <path d="M8 3.5V6M16 3.5V6M4 10h16m-10.5 5 2 2 4-4" />
             </svg>
           </span>
           <span class="experience-label">Book an Appointment</span>
@@ -1010,8 +837,8 @@
         <a class="experience-tile" href="#talk-to-expert">
           <span class="experience-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M4 12a8 8 0 1 1 14.3 4.9L20 20l-3.6-1A8 8 0 0 1 4 12Z"/>
-              <path d="M8.5 11.5h7M8.5 14.5h4.5"/>
+              <path d="M4 12a8 8 0 1 1 14.3 4.9L20 20l-3.6-1A8 8 0 0 1 4 12Z" />
+              <path d="M8.5 11.5h7M8.5 14.5h4.5" />
             </svg>
           </span>
           <span class="experience-label">Talk to an Expert</span>
@@ -1020,8 +847,9 @@
         <a class="experience-tile" href="#digi-gold">
           <span class="experience-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <circle cx="12" cy="12" r="8"/>
-              <path d="M12 8v8M9.5 10.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.7-2.5.7-2.5 1.7 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7"/>
+              <circle cx="12" cy="12" r="8" />
+              <path
+                d="M12 8v8M9.5 10.5c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7-1.1 1.5-2.5 1.7-2.5.7-2.5 1.7 1.1 1.7 2.5 1.7 2.5-.7 2.5-1.7" />
             </svg>
           </span>
           <span class="experience-label">Digi Gold</span>
@@ -1030,8 +858,8 @@
         <a class="experience-tile" href="#blogs">
           <span class="experience-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z"/>
-              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2z"/>
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22z" />
+              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2z" />
             </svg>
           </span>
           <span class="experience-label">Blogs</span>
@@ -1040,8 +868,8 @@
         <a class="experience-tile" href="#jewellery-guide">
           <span class="experience-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" focusable="false">
-              <path d="M6 4h12l4 5-10 11L2 9z"/>
-              <path d="M2 9h20M12 9v11"/>
+              <path d="M6 4h12l4 5-10 11L2 9z" />
+              <path d="M2 9h20M12 9v11" />
             </svg>
           </span>
           <span class="experience-label">Jewellery Guide</span>
@@ -1104,4 +932,5 @@
   <script src="js/menu-data.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
+
 </html>
