@@ -3,6 +3,23 @@
 (() => {
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const createBridalPhoto = (filename, width, height, alt = "") => {
+    const img = document.createElement("img");
+    img.className = "bridal-photo";
+    img.width = width;
+    img.height = height;
+    img.alt = alt;
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      const box = document.createElement("div");
+      box.className = "bridal-missing";
+      box.textContent = "Photo coming soon";
+      img.replaceWith(box);
+    }, { once: true });
+    img.src = `assets/bridal/${filename}`;
+    return img;
+  };
+
   // -------------------------------------------------------------------------
   // 1. Global "Pause animations" button (stops all ambient loops)
   // -------------------------------------------------------------------------
@@ -64,6 +81,7 @@
       title: "Bengali Bride",
       copy: "Handcrafted gold chokers, layered sitahaars, and scalloped bangles paired with crimson silk and heirloom motifs.",
       mainImg: "tradition-bengali.webp",
+      mainAlt: "Bengali bride in crimson silk and layered gold jewellery",
       detailA: "tradition-bengali-detail-1.webp",
       capA: "Layered gold",
       detailB: "tradition-bengali-detail-2.webp",
@@ -75,6 +93,7 @@
       title: "South Indian Bride",
       copy: "Temple-carved harams, antique gold kasu malas, and bell jhumkas illuminated by deep maroon Kanjeevaram silk.",
       mainImg: "tradition-south.webp",
+      mainAlt: "South Indian bride in maroon silk with a temple haram and jasmine in her hair",
       detailA: "tradition-south-detail-1.webp",
       capA: "Temple haram",
       detailB: "tradition-south-detail-2.webp",
@@ -86,6 +105,7 @@
       title: "North Indian Bride",
       copy: "Statement bridal chokers, polki-inspired drops, and stacked kadas styled for luminous evening pheras.",
       mainImg: "tradition-north.webp",
+      mainAlt: "North Indian bride in wine-coloured embroidery with a polki choker",
       detailA: "tradition-north-detail-1.webp",
       capA: "Bridal choker",
       detailB: "tradition-north-detail-2.webp",
@@ -97,6 +117,7 @@
       title: "Marathi Bride",
       copy: "Fine gold naths, pearl-trimmed thushis, and sculptural bangles echoing heritage craftsmanship with effortless grace.",
       mainImg: "tradition-marathi.webp",
+      mainAlt: "Marathi bride in green Paithani silk with a pearl nath and gold thushi",
       detailA: "tradition-marathi-detail-1.webp",
       capA: "Pearl nath",
       detailB: "tradition-marathi-detail-2.webp",
@@ -121,17 +142,6 @@
     let currentIndex = 0;
     let isTurning = false;
 
-    const makeMissingBox = (filename, small = false) => {
-      const box = document.createElement("div");
-      box.className = small ? "bridal-missing bridal-missing-sm" : "bridal-missing";
-      box.setAttribute("role", "img");
-      box.setAttribute("aria-label", `Missing image: ${filename}`);
-      const span = document.createElement("span");
-      span.textContent = filename;
-      box.appendChild(span);
-      return box;
-    };
-
     const renderShelf = () => {
       bookShelf.innerHTML = "";
       for (let step = 0; step < TRADITIONS.length - 1; step++) {
@@ -141,7 +151,6 @@
         btn.type = "button";
         btn.className = "book-spine-btn";
         btn.dataset.step = String(step);
-        btn.setAttribute("aria-label", `Open ${item.title}`);
 
         const indexEl = document.createElement("span");
         indexEl.className = "book-spine-index";
@@ -159,7 +168,7 @@
 
     const renderSpread = (index) => {
       const item = TRADITIONS[index];
-      bookMainPhoto.replaceChildren(makeMissingBox(item.mainImg, false));
+      bookMainPhoto.replaceChildren(createBridalPhoto(item.mainImg, 864, 1080, item.mainAlt));
       bookPageNum.textContent = item.num;
       bookChapter.textContent = item.chapter;
       bookTitle.textContent = item.title;
@@ -167,11 +176,11 @@
 
       const polaroids = bookPolaroids.querySelectorAll(".book-polaroid");
       if (polaroids[0]) {
-        polaroids[0].querySelector(".book-polaroid-img").replaceChildren(makeMissingBox(item.detailA, true));
+        polaroids[0].querySelector(".book-polaroid-img").replaceChildren(createBridalPhoto(item.detailA, 1152, 864));
         polaroids[0].querySelector(".book-polaroid-caption").textContent = item.capA;
       }
       if (polaroids[1]) {
-        polaroids[1].querySelector(".book-polaroid-img").replaceChildren(makeMissingBox(item.detailB, true));
+        polaroids[1].querySelector(".book-polaroid-img").replaceChildren(createBridalPhoto(item.detailB, 1152, 864));
         polaroids[1].querySelector(".book-polaroid-caption").textContent = item.capB;
       }
 
@@ -258,7 +267,7 @@
       pointerStartX = null;
     });
 
-    renderSpread(0);
+    renderShelf();
   }
 
   // -------------------------------------------------------------------------
@@ -478,14 +487,7 @@
         if (item.type === "photo") {
           const mediaWrap = document.createElement("div");
           mediaWrap.className = "mood-item-photo";
-          const box = document.createElement("div");
-          box.className = "bridal-missing bridal-missing-sm";
-          box.setAttribute("role", "img");
-          box.setAttribute("aria-label", `Missing image: ${item.img}`);
-          const s = document.createElement("span");
-          s.textContent = item.img;
-          box.appendChild(s);
-          mediaWrap.appendChild(box);
+          mediaWrap.appendChild(createBridalPhoto(item.img, 1152, 864));
 
           const cap = document.createElement("p");
           cap.className = "mood-item-caption";
